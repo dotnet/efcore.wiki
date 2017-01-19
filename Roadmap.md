@@ -59,9 +59,27 @@ There are many features on our backlog and this is by no means an exhaustive lis
  * **Universal Windows Platform (UWP)** currently works for local development but there are issues with the .NET Native tool chain that the EF and .NET Native teams are working to address.
  * **Xamarin** works in some scenarios but has not been fully tested as a supported scenario.
 
-## EF Core 1.2
+## EF Core 2.0
 
-EF Core 1.2 is currently in the planning phase.
+## EF Core 2.0
+
+Our team is currently working on the EF Core 2.0 release. **It's early days, so our plans will likely change as the release progresses**, but here are the major features we are planning to address in this release.
+
+* **Lifecycle Hooks #626** - Some of the first scenarios to be tackled include; a new entity instance being created (`ObjectMaterialized` from EF6.x), intercepting commands being sent to the database, and running a command on connection open.
+* **Simple Logging API #1199** - We want a simple way to log the SQL being executed (like `Database.Log` from EF6.x). We also want a simple way to view everything being logged.
+* **Migrations: Table rebuilds #329** - Especially important for schema changes on SQLite, as very few operations are natively supported (see https://docs.microsoft.com/en-us/ef/core/providers/sqlite/limitations).
+* **Query: Group Join improvements** - This work will improve the SQL that is generated for group joins. Group joins are most often a result of sub-queries on optional navigation properties.
+* **Query: Model-level Entity Filters #7413** - Allows a base filter to be set for an entity type. This filter then applies to all queries, including eager loading (`Include(...)`).
+* **Simplification of architecture for services and providers**
+* **Move SQLite provider to SQLitePCL.raw #21** - This gives us a more robust solution for distributing native SQLite binaries on different platforms.
+* **Type mapping extensiblity #7434** - This makes it simpler to extend the type mapper to handle additional types.
+
+We also plan to work on the following features, but they may not be fully implemented in 2.0.
+
+* **Enable complex type and/or value object patterns #246** - We are beginning work to implement a number of features that will make it possible to model complex type patterns.
+* **Query: Adhoc return types from raw SQL queries #1862** - This work hinges on the complex type feature.
+* **Tools: Support Xamarin Projects #7152** - We will start by trying to enable the Package Manager Console commands in Visual Studio. This will be an exploration exercise to work out the cost etc. of full tools support for Xamarin projects.
+* **Experimental: ODBC-based providers #7432** - This would allow an EF Core provider to be authored for databases that have an ODBC provider (but may not have a .NET Core System.Data.Common implementation).
 
 ## EF Core 1.1 (Released)
 
