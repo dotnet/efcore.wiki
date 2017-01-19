@@ -61,8 +61,6 @@ There are many features on our backlog and this is by no means an exhaustive lis
 
 ## EF Core 2.0
 
-## EF Core 2.0
-
 Our team is currently working on the EF Core 2.0 release. **It's early days, so our plans will likely change as the release progresses**, but here are the major features we are planning to address in this release.
 
 * **Lifecycle Hooks #626** - Some of the first scenarios to be tackled include; a new entity instance being created (`ObjectMaterialized` from EF6.x), intercepting commands being sent to the database, and running a command on connection open.
