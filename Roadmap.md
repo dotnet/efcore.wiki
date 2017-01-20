@@ -68,7 +68,7 @@ Our team is currently working on the EF Core 2.0 release. **It's early days, so 
 * **Query: Group Join improvements** - This work will improve the SQL that is generated for group joins. Group joins are most often a result of sub-queries on optional navigation properties.
 * **Query: Model-level Entity Filters #7413** - Allows a base filter to be set for an entity type. This filter then applies to all queries, including eager loading (`Include(...)`).
 * **Simplification of architecture for services and providers**
-* **Move SQLite provider to SQLitePCL.raw #21** - This gives us a more robust solution for distributing native SQLite binaries on different platforms.
+* **Move SQLite provider to SQLitePCL.raw #21** - This gives us a more robust solution in Microsoft.Data.Sqlite for distributing native SQLite binaries on different platforms.
 * **Type mapping extensiblity #7434** - This makes it simpler to extend the type mapper to handle additional types.
 
 We also plan to work on the following features, but they may not be fully implemented in 2.0.
