@@ -69,7 +69,7 @@ Our team is currently working on the EF Core 2.0 release. **It's early days, so 
 * **Query: Model-level Entity Filters ([#7413](https://github.com/aspnet/EntityFramework/issues/7413))** - Allows a base filter to be set for an entity type. This filter then applies to all queries, including eager loading (`Include(...)`).
 * **Simplification of architecture for services and providers ([#7457](https://github.com/aspnet/EntityFramework/issues/7457) & [#7166](https://github.com/aspnet/EntityFramework/issues/7166))**
 * **Move SQLite provider to SQLitePCL.raw ([#21](https://github.com/aspnet/Microsoft.Data.Sqlite/issues/21))** - This gives us a more robust solution in Microsoft.Data.Sqlite for distributing native SQLite binaries on different platforms.
-* **Type mapping extensiblity ([#7434](https://github.com/aspnet/EntityFramework/issues/7434))** - This makes it simpler to extend the type mapper to handle additional types.
+* **Self-contained type mappings ([#7434](https://github.com/aspnet/EntityFramework/issues/7434))** - This makes it simpler to extend the type mapper to handle additional types.
 
 We also plan to work on the following features, but they may not be fully implemented in 2.0.
 
