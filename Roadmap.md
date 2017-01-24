@@ -63,20 +63,20 @@ There are many features on our backlog and this is by no means an exhaustive lis
 
 Our team is currently working on the EF Core 2.0 release. **It's early days, so our plans will likely change as the release progresses**, but here are the major features we are planning to address in this release.
 
-* **Lifecycle Hooks #626** - Some of the first scenarios to be tackled include; a new entity instance being created (`ObjectMaterialized` from EF6.x), intercepting commands being sent to the database, and running a command on connection open.
-* **Simple Logging API #1199** - We want a simple way to log the SQL being executed (like `Database.Log` from EF6.x). We also want a simple way to view everything being logged.
+* **Lifecycle Hooks ([#626](https://github.com/aspnet/EntityFramework/issues/626))** - Some of the first scenarios to be tackled include; a new entity instance being created (`ObjectMaterialized` from EF6.x), intercepting commands being sent to the database, and running a command on connection open.
+* **Simple Logging API ([#1199](https://github.com/aspnet/EntityFramework/issues/1199))** - We want a simple way to log the SQL being executed (like `Database.Log` from EF6.x). We also want a simple way to view everything being logged.
 * **Query: Group Join improvements** - This work will improve the SQL that is generated for group joins. Group joins are most often a result of sub-queries on optional navigation properties.
-* **Query: Model-level Entity Filters #7413** - Allows a base filter to be set for an entity type. This filter then applies to all queries, including eager loading (`Include(...)`).
-* **Simplification of architecture for services and providers #7457**
-* **Move SQLite provider to SQLitePCL.raw #21** - This gives us a more robust solution in Microsoft.Data.Sqlite for distributing native SQLite binaries on different platforms.
-* **Type mapping extensiblity #7434** - This makes it simpler to extend the type mapper to handle additional types.
+* **Query: Model-level Entity Filters ([#7413](https://github.com/aspnet/EntityFramework/issues/7413))** - Allows a base filter to be set for an entity type. This filter then applies to all queries, including eager loading (`Include(...)`).
+* **Simplification of architecture for services and providers ([#7457](https://github.com/aspnet/EntityFramework/issues/7457) & [#7166](https://github.com/aspnet/EntityFramework/issues/7166))**
+* **Move SQLite provider to SQLitePCL.raw ([#21](https://github.com/aspnet/Microsoft.Data.Sqlite/issues/21))** - This gives us a more robust solution in Microsoft.Data.Sqlite for distributing native SQLite binaries on different platforms.
+* **Type mapping extensiblity ([#7434](https://github.com/aspnet/EntityFramework/issues/7434))** - This makes it simpler to extend the type mapper to handle additional types.
 
 We also plan to work on the following features, but they may not be fully implemented in 2.0.
 
-* **Update model from database #831** - Allows you to incrementally update a model, that was previously reverse engineered from a database, with changes that were since made to the database schema. This allows you to update the model to match the current schema, without loosing any changes that were manually made to the model after it was reverse engineered.
-* **Enable complex type and/or value object patterns #246** - We are beginning work to implement a number of features that will make it possible to model complex type patterns.
-* **Query: Adhoc return types from raw SQL queries #1862** - This work hinges on the complex type feature.
-* **Experimental: ODBC-based providers #7432** - This would allow an EF Core provider to be authored for databases that have an ODBC provider (but may not have a .NET Core System.Data.Common implementation).
+* **Update model from database ([#831](https://github.com/aspnet/EntityFramework/issues/831))** - Allows you to incrementally update a model, that was previously reverse engineered from a database, with changes that were since made to the database schema. This allows you to update the model to match the current schema, without loosing any changes that were manually made to the model after it was reverse engineered.
+* **Enable complex type and/or value object patterns ([#246](https://github.com/aspnet/EntityFramework/issues/246))** - We are beginning work to implement a number of features that will make it possible to model complex type patterns.
+* **Query: Adhoc return types from raw SQL queries ([#1862](https://github.com/aspnet/EntityFramework/issues/1862))** - This work hinges on the complex type feature.
+* **Experimental: ODBC-based providers ([#7432](https://github.com/aspnet/EntityFramework/issues/7432))** - This would allow an EF Core provider to be authored for databases that have an ODBC provider (but may not have a .NET Core System.Data.Common implementation).
 
 ## EF Core 1.1 (Released)
 
