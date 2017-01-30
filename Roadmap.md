@@ -75,6 +75,8 @@ We also plan to work on the following features, but they may not be fully implem
 
 * **Update model from database ([#831](https://github.com/aspnet/EntityFramework/issues/831))** - Allows you to incrementally update a model, that was previously reverse engineered from a database, with changes that were since made to the database schema. This allows you to update the model to match the current schema, without loosing any changes that were manually made to the model after it was reverse engineered.
 * **Enable complex type and/or value object patterns ([#246](https://github.com/aspnet/EntityFramework/issues/246))** - We are beginning work to implement a number of features that will make it possible to model complex type patterns.
+* **Application Insights integration** - To provide easier access to information that helps improve and debug applications.
+* **Azure Search integration** - Allows you to make use of search indexes in Azure Search when querying data from a relational database.
 * **Query: Adhoc return types from raw SQL queries ([#1862](https://github.com/aspnet/EntityFramework/issues/1862))** - This work hinges on the complex type feature.
 * **Experimental: ODBC-based providers ([#7432](https://github.com/aspnet/EntityFramework/issues/7432))** - This would allow an EF Core provider to be authored for databases that have an ODBC provider (but may not have a .NET Core System.Data.Common implementation).
 
