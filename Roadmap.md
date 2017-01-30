@@ -67,7 +67,7 @@ Our team is currently working on the EF Core 2.0 release. **It's early days, so 
 * **Simple Logging API ([#1199](https://github.com/aspnet/EntityFramework/issues/1199))** - We want a simple way to log the SQL being executed (like `Database.Log` from EF6.x). We also want a simple way to view everything being logged.
 * **Query: Group Join improvements** - This work will improve the SQL that is generated for group joins. Group joins are most often a result of sub-queries on optional navigation properties.
 * **Query: Model-level Entity Filters ([#7413](https://github.com/aspnet/EntityFramework/issues/7413))** - Allows a base filter to be set for an entity type. This filter then applies to all queries, including eager loading (`Include(...)`).
-* **Simplification of architecture for services and providers ([#7457](https://github.com/aspnet/EntityFramework/issues/7457) & [#7166](https://github.com/aspnet/EntityFramework/issues/7166))**
+* **Simplification of architecture for services and providers ([#7457](https://github.com/aspnet/EntityFramework/issues/7457) & [#7166](https://github.com/aspnet/EntityFramework/issues/7166))** - Allows EF Core and its providers to use DI in a simpler and more efficient way.
 * **Move SQLite provider to SQLitePCL.raw ([#21](https://github.com/aspnet/Microsoft.Data.Sqlite/issues/21))** - This gives us a more robust solution in Microsoft.Data.Sqlite for distributing native SQLite binaries on different platforms.
 * **Self-contained type mappings ([#7434](https://github.com/aspnet/EntityFramework/issues/7434))** - This makes it simpler to extend the type mapper to handle additional types.
 
