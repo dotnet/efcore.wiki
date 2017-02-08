@@ -70,6 +70,8 @@ Our team is currently working on the EF Core 2.0 release. **It's early days, so 
 * **Simplification of architecture for services and providers ([#7457](https://github.com/aspnet/EntityFramework/issues/7457) & [#7166](https://github.com/aspnet/EntityFramework/issues/7166))** - Allows EF Core and its providers to use DI in a simpler and more efficient way.
 * **Move SQLite provider to SQLitePCL.raw ([#21](https://github.com/aspnet/Microsoft.Data.Sqlite/issues/21))** - This gives us a more robust solution in Microsoft.Data.Sqlite for distributing native SQLite binaries on different platforms.
 * **Self-contained type mappings ([#7434](https://github.com/aspnet/EntityFramework/issues/7434))** - This makes it simpler to extend the type mapper to handle additional types.
+* **Context Pooling ([#6923](https://github.com/aspnet/EntityFramework/issues/6923))** - Enables DbContext pooling for high scale scenarios.
+* **IEntityTypeConfiguration<TEntity> ([#2805](https://github.com/aspnet/EntityFramework/issues/2805))** - Allows Fluent API configuration for an entity to be factored into a class.
 
 We also plan to work on the following features, but they may not be fully implemented in 2.0.
 
