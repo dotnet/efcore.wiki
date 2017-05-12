@@ -70,7 +70,7 @@ Major features that have been completed for Preview 1:
 * **Owned entities and table splitting (to enable complex type and/or value object patterns) ([#246](https://github.com/aspnet/EntityFramework/issues/246))** - Allows mapping types that do not posses their own identity but are always dependent on other objects and mapping them to the same table as their parent objects.
 * **Global query filters ([#5774](https://github.com/aspnet/EntityFramework/issues/5774))** - Allows a vertical filter to be set for an entity type. This filter then applies to all queries, including eager loading (i.e. `Include()`).
  * **Context Pooling ([#6923](https://github.com/aspnet/EntityFramework/issues/6923))** - Enables `DbContext` instances to be reused instead of always being created from scratch.
-* **Manually compiled queries**
+* **Manually compiled queries ([#8449](https://github.com/aspnet/EntityFramework/issues/8449))** - Allow for query expressions to be associated with a delegate so that they can be compiled once and executed multiple times without incurring in the cost cache key computations and cache lookups.
 * **Move SQLite provider to SQLitePCL.raw ([Microsoft.Data.Sqlite#21](https://github.com/aspnet/Microsoft.Data.Sqlite/issues/21))** - This gives us a more robust solution in Microsoft.Data.Sqlite for distributing native SQLite binaries on different platforms.
 * **IEntityTypeConfiguration<TEntity> ([#2805](https://github.com/aspnet/EntityFramework/issues/2805))** - Allows Fluent API configuration for an entity to be factored into a class.
 
