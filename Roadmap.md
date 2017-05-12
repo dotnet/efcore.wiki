@@ -59,31 +59,44 @@ There are many features on our backlog and this is by no means an exhaustive lis
  * **Universal Windows Platform (UWP)** currently works for local development but there are issues with the .NET Native tool chain that the EF and .NET Native teams are working to address.
  * **Xamarin** works in some scenarios but has not been fully tested as a supported scenario.
 
-## EF Core 2.0
+## EF Core 2.0 (under development)
 
-Our team is currently working on the EF Core 2.0 release. **It's early days, so our plans will likely change as the release progresses**, but here are the major features we are planning to address in this release.
+Major features that have been completed for Preview 1:
 
-* **Improved Extensibility**
- * **Lifecycle Hooks ([#626](https://github.com/aspnet/EntityFramework/issues/626))** - Some of the first scenarios to be tackled include; a new entity instance being created (`ObjectMaterialized` from EF6.x), intercepting commands being sent to the database, and running a command on connection open.
- * **Self-contained type mappings ([#7434](https://github.com/aspnet/EntityFramework/issues/7434))** - This makes it simpler to extend the type mapper to handle additional types.
- * **Simplification of architecture for services and providers ([#7457](https://github.com/aspnet/EntityFramework/issues/7457) & [#7166](https://github.com/aspnet/EntityFramework/issues/7166))** - Allows EF Core and its providers to use DI in a simpler and more efficient way.
-* **Application Insights integration** - To provide easier access to information that helps improve and debug applications.
-* **Context Pooling ([#6923](https://github.com/aspnet/EntityFramework/issues/6923))** - Enables DbContext pooling for high scale scenarios.
-* **Query Improvements**
- * **Group Join improvements** - This work will improve the SQL that is generated for group joins. Group joins are most often a result of sub-queries on optional navigation properties.
- * **Model-level Entity Filters ([#7413](https://github.com/aspnet/EntityFramework/issues/7413))** - Allows a base filter to be set for an entity type. This filter then applies to all queries, including eager loading (`Include(...)`).
- * **Improved Translation** - Enables more queries to successfully execute, with more logic being evaluated in the database (rather than in-memory).
-* **Move SQLite provider to SQLitePCL.raw ([#21](https://github.com/aspnet/Microsoft.Data.Sqlite/issues/21))** - This gives us a more robust solution in Microsoft.Data.Sqlite for distributing native SQLite binaries on different platforms.
+* **Simplification of architecture for services and providers ([#7457](https://github.com/aspnet/EntityFramework/issues/7457))** - Allows EF Core and its providers to use DI in a simpler and more efficient way.
+* **GroupJoin improvements ([#2546](https://github.com/aspnet/EntityFramework/issues/2546))** - This work will improve the SQL that is generated for group joins. Group joins are most often a result of sub-queries on optional navigation properties.
+* **Improved LINQ Translation (various issues)** - Enables more queries to successfully execute, with more logic being evaluated in the database (rather than in-memory).
+* **EF.Functions.Like() ([#2850](https://github.com/aspnet/EntityFramework/issues/2850))** - Allows for string matching with wildcards to be performed in LINQ and translated to SQL
+* **Owned entities and table splitting (to enable complex type and/or value object patterns) ([#246](https://github.com/aspnet/EntityFramework/issues/246))** - Allows mapping types that do not posses their own identity but are always dependent on other objects and mapping them to the same table as their parent objects.
+* **Global query filters ([#5774](https://github.com/aspnet/EntityFramework/issues/5774))** - Allows a vertical filter to be set for an entity type. This filter then applies to all queries, including eager loading (i.e. `Include()`).
+ * **Context Pooling ([#6923](https://github.com/aspnet/EntityFramework/issues/6923))** - Enables `DbContext` instances to be reused instead of always being created from scratch.
+* **Manually compiled queries**
+* **Move SQLite provider to SQLitePCL.raw ([Microsoft.Data.Sqlite#21](https://github.com/aspnet/Microsoft.Data.Sqlite/issues/21))** - This gives us a more robust solution in Microsoft.Data.Sqlite for distributing native SQLite binaries on different platforms.
 * **IEntityTypeConfiguration<TEntity> ([#2805](https://github.com/aspnet/EntityFramework/issues/2805))** - Allows Fluent API configuration for an entity to be factored into a class.
-* **Simple Logging API ([#1199](https://github.com/aspnet/EntityFramework/issues/1199))** - We want a simple way to log the SQL being executed (like `Database.Log` from EF6.x). We also want a simple way to view everything being logged.
 
-We also plan to work on the following features, but they may not be fully implemented in 2.0.
+Additional features that we expect to complete for RTM:
 
-* **Update model from database ([#831](https://github.com/aspnet/EntityFramework/issues/831))** - Allows you to incrementally update a model, that was previously reverse engineered from a database, with changes that were since made to the database schema. This allows you to update the model to match the current schema, without loosing any changes that were manually made to the model after it was reverse engineered.
+* **Only one provider per model [#7166](https://github.com/aspnet/EntityFramework/issues/7166))** - Significantly augments how providers can interact with the model and simplifies how conventions, annotations and fluent APIs work with different providers.
+* **Consolidated logging and diagnostics ([#218](https://github.com/aspnet/EntityFramework/issues/218), [#7217](https://github.com/aspnet/EntityFramework/issues/7217) and others)**
+* **Application Insights integration ([#8272](https://github.com/aspnet/EntityFramework/issues/8272))** - To provide easier access to information that helps improve and debug applications.
+
+Features in which we made some progress but are at risk of not being completed:
+
+* **Self-contained type mappings ([#7434](https://github.com/aspnet/EntityFramework/issues/7434))** - Makes it simpler to extend the type mapper to handle additional types.
+* **Data seeding ([#629](https://github.com/aspnet/EntityFramework/issues/629))** - Allow initial data for database to be specified in the model and automatically populated in the database.
+
+Features originally considered but for which we have made no progress and are essentially postponed:
+
+* **Raw SQL queries for non-entity types ([#1862](https://github.com/aspnet/EntityFramework/issues/1862))** - This work hinges on the complex type feature.
 * **Azure Search integration** - Allows you to make use of search indexes in Azure Search when querying data. Transparently synchronizes index data during data update operations.
-* **Enable complex type and/or value object patterns ([#246](https://github.com/aspnet/EntityFramework/issues/246))** - We are beginning work to implement a number of features that will make it possible to model complex type patterns.
-* **Raw SQL queries for non-model types ([#1862](https://github.com/aspnet/EntityFramework/issues/1862))** - This work hinges on the complex type feature.
-* **Experimental: ODBC-based providers ([#7432](https://github.com/aspnet/EntityFramework/issues/7432))** - This would allow an EF Core provider to be authored for databases that have an ODBC provider (but may not have a .NET Core System.Data.Common implementation).
+* **Update model from database ([#831](https://github.com/aspnet/EntityFramework/issues/831))** - Allows you to incrementally update a model, that was previously reverse engineered from a database, with changes that were since made to the database schema. This allows you to update the model to match the current schema, without loosing any changes that were manually made to the model after it was reverse engineered.
+* **Life-cycle hooks ([#626](https://github.com/aspnet/EntityFramework/issues/626))** - Including events for when entity are created (`ObjectMaterialized` from EF6.x), database command interception, running an additional command on connection open.     
+* **Simple Logging API ([#1199](https://github.com/aspnet/EntityFramework/issues/1199))** - We want a simple way to log the SQL being executed (like `Database.Log` from EF6.x). We also want a simple way to view everything being logged.
+* **GroupBy translation [#2341](https://github.com/aspnet/EntityFramework/issues/2341)** - Allows translating LINQ queries with GroupBy() operator that project to aggregate functions to be translated to SQL queries with GROUP BY.
+
+Features originally considered but that we have no plan to pursue, at least for now:
+
+* **ODBC-based providers ([#7432](https://github.com/aspnet/EntityFramework/issues/7432))** - This would allow an EF Core provider to be authored for databases that have an ODBC provider (but may not have a database specific ADO.NET provider).
 
 ## EF Core 1.1 (Released)
 
