@@ -33,19 +33,19 @@ The things we think we need before we say EF Core is the recommended version of 
  
 ### High priority features
 
-There are many features on our backlog and this is by no means an exhaustive list. These features are high priority but we think EF Core would be a compelling release for the vast majority of applications without them
+There are many features on our backlog and this is by no means an exhaustive list. These features are high priority but we think EF Core would be a compelling release for the vast majority of applications without them:
 
 * Modelling
   * **More flexible property mapping**, such as constructor parameters, get/set methods, property bags, etc.
-  * **Visualizing a model** to see a graphical representation of the code-based model.
   * **Simple type conversions** such as string => xml.
-  * **Spatial data types** such as SQL Server's `geography` & `geometry`.
   * **Many-to-many relationships** without join entity. You can already [model a many-to-many relationship with a join entity](https://docs.efproject.net/en/latest/modeling/relationships.html#many-to-many).
   * **Alternate inheritance mapping patterns** for relational databases, such as table per type (TPT) and table per concrete type TPC.
+  * **Spatial data types** such as SQL Server's `geography` & `geometry`.
+  * **Visualizing a model** to see a graphical representation of the code-based model.
 
 * CRUD
-  * **Seed data** allows a set of data to be easily upserted.
-  * **ETag-style concurrency token support** 
+  * **Seed data** allows the database to be automatically populated with initial data during migrations.
+  * **ETag-style concurrency token support** provides a uniform coding pattern for managing concurrency that is independent of the configuration of the model.
   * **Eager loading rules** allow a default set of related data to always be retrieved when an entity is queried.
   * **Filtered loading** allows a subset of related entities to be loaded.
   * **Simple command interception** provides an easy way to read/write commands before/after they are sent to the database.
@@ -64,13 +64,13 @@ There are many features on our backlog and this is by no means an exhaustive lis
 Major features that have been completed for Preview 1:
 
 * **Simplification of architecture for services and providers ([#7457](https://github.com/aspnet/EntityFramework/issues/7457))** - Allows EF Core and its providers to use DI in a simpler and more efficient way.
-* **GroupJoin improvements ([#2546](https://github.com/aspnet/EntityFramework/issues/2546))** - This work will improve the SQL that is generated for group joins. Group joins are most often a result of sub-queries on optional navigation properties.
-* **Improved LINQ Translation (various issues)** - Enables more queries to successfully execute, with more logic being evaluated in the database (rather than in-memory).
-* **EF.Functions.Like() ([#2850](https://github.com/aspnet/EntityFramework/issues/2850))** - Allows for string matching with wildcards to be performed in LINQ and translated to SQL
+* **GroupJoin improvements ([#2546](https://github.com/aspnet/EntityFramework/issues/2546))** - This work improves the SQL that is generated for group joins. Group joins are most often a result of sub-queries on optional navigation properties.
+* **Improved LINQ Translation (various issues)** - Enables more queries to successfully execute, with more logic being evaluated in the database (rather than in-memory) and less data unnecessarily being retrieved from the database.
+* **EF.Functions.Like() ([#2850](https://github.com/aspnet/EntityFramework/issues/2850))** - Allows for string matching with wildcards to be translated to SQL or evaluated in memory.
 * **Owned entities and table splitting (to enable complex type and/or value object patterns) ([#246](https://github.com/aspnet/EntityFramework/issues/246))** - Allows mapping types that do not posses their own identity but are always dependent on other objects and mapping them to the same table as their parent objects.
-* **Global query filters ([#5774](https://github.com/aspnet/EntityFramework/issues/5774))** - Allows a vertical filter to be set for an entity type. This filter then applies to all queries, including eager loading (i.e. `Include()`).
- * **Context Pooling ([#6923](https://github.com/aspnet/EntityFramework/issues/6923))** - Enables `DbContext` instances to be reused instead of always being created from scratch.
-* **Manually compiled queries ([#8449](https://github.com/aspnet/EntityFramework/issues/8449))** - Allow for query expressions to be associated with a delegate so that they can be compiled once and executed multiple times without incurring in the cost cache key computations and cache lookups.
+* **Global query filters ([#5774](https://github.com/aspnet/EntityFramework/issues/5774))** - Allows a vertical filter to be configured for an entity type. This filter then applies to all queries, including eager loading (i.e. `Include()`).
+ * **Context Pooling ([#6923](https://github.com/aspnet/EntityFramework/issues/6923))** - Provides a performance boost by enabling `DbContext` instances to be reused instead of always being created from scratch.
+* **Manually compiled queries ([#8449](https://github.com/aspnet/EntityFramework/issues/8449))** - Allow for query expressions to be associated with a delegate so that they can be compiled once and executed multiple times without incurring in the cost of cache key computations and cache lookups.
 * **Move SQLite provider to SQLitePCL.raw ([Microsoft.Data.Sqlite#21](https://github.com/aspnet/Microsoft.Data.Sqlite/issues/21))** - This gives us a more robust solution in Microsoft.Data.Sqlite for distributing native SQLite binaries on different platforms.
 * **IEntityTypeConfiguration<TEntity> ([#2805](https://github.com/aspnet/EntityFramework/issues/2805))** - Allows Fluent API configuration for an entity to be factored into a class.
 
@@ -80,7 +80,7 @@ Additional features that we expect to complete for RTM:
 * **Consolidated logging and diagnostics ([#218](https://github.com/aspnet/EntityFramework/issues/218), [#7217](https://github.com/aspnet/EntityFramework/issues/7217) and others)**
 * **Application Insights integration ([#8272](https://github.com/aspnet/EntityFramework/issues/8272))** - To provide easier access to information that helps improve and debug applications.
 
-Features in which we made some progress but are at risk of not being completed:
+Features in which we made some progress but are at risk of not being completed on time for RTM:
 
 * **Self-contained type mappings ([#7434](https://github.com/aspnet/EntityFramework/issues/7434))** - Makes it simpler to extend the type mapper to handle additional types.
 * **Data seeding ([#629](https://github.com/aspnet/EntityFramework/issues/629))** - Allow initial data for database to be specified in the model and automatically populated in the database.
@@ -115,51 +115,51 @@ The following features are already implemented and included in the 1.1 release.
 The following features are already implemented and included in the 1.0 release.
 
 * Modelling
- * **Basic modelling** based on POCO entities with get/set properties. The common property types from the BCL are supported (`int`, `string`, etc.).
- * **Built-in conventions** that build an initial model based on the shape of the entity classes.
- * **Fluent API** allows you to override the `OnModelCreating` method on your context to further configure the model that was discovered by convention.
- * **Data annotations** are attributes that can be added to your entity classes/properties and will influence the EF model (i.e. adding [Required] will let EF know that a property is required).
- * **TPH inheritance pattern** allows entities in an inheritance hierarchy to be saved to a single table using a discriminator column to identify they entity type for a given record in the database.
- * **Relationships** between entities based on navigation and foreign key properties.
- * **Shadow state properties** (properties that are part of the model but do not have a corresponding property in the CLR class).
- * **Alternate keys** and the ability to define a relationship that targets an alternate key.
- * **Model validation** that detects invalid patterns in the model and provides helpful error messages.
- * **Key value generation** including client-side generation and database generation.
- * **Relational: Table mapping** allows entities to be mapped to tables/columns.
+  * **Basic modelling** based on POCO entities with get/set properties. The common property types from the BCL are supported (`int`, `string`, etc.).
+  * **Built-in conventions** that build an initial model based on the shape of the entity classes.
+  * **Fluent API** allows you to override the `OnModelCreating` method on your context to further configure the model that was discovered by convention.
+  * **Data annotations** are attributes that can be added to your entity classes/properties and will influence the EF model (i.e. adding [Required] will let EF know that a property is required).
+  * **TPH inheritance pattern** allows entities in an inheritance hierarchy to be saved to a single table using a discriminator column to identify they entity type for a given record in the database.
+  * **Relationships** between entities based on navigation and foreign key properties.
+  * **Shadow state properties** (properties that are part of the model but do not have a corresponding property in the CLR class).
+  * **Alternate keys** and the ability to define a relationship that targets an alternate key.
+  * **Model validation** that detects invalid patterns in the model and provides helpful error messages.
+  * **Key value generation** including client-side generation and database generation.
+  * **Relational: Table mapping** allows entities to be mapped to tables/columns.
 		
 * Change Tracking
- * **Snapshot change tracking** based on recording the original values of an entity when it is retrieved from the database.
- * **Notification change tracking** allows your entities to notify the change tracker when property values are modified.
- * **Accessing tracked state** of entities (via `DbContext.Entry` and `DbContext.ChangeTracker`).
- * **Attaching detached entities/graphs**. The new `DbContext.AttachGraph` API helps re-attach entities to a context in order to save new/modified entities.
+  * **Snapshot change tracking** based on recording the original values of an entity when it is retrieved from the database.
+  * **Notification change tracking** allows your entities to notify the change tracker when property values are modified.
+  * **Accessing tracked state** of entities (via `DbContext.Entry` and `DbContext.ChangeTracker`).
+  * **Attaching detached entities/graphs**. The new `DbContext.AttachGraph` API helps re-attach entities to a context in order to save new/modified entities.
 		
 * SaveChanges
- * **Basic save functionality** allows changes to entity instances to be persisted to the database.
- * **Optimistic Concurrency** protects against overwriting changes made by another user since data was fetched from the database.
- * **Async SaveChanges** can free up the current thread to process other requests while the database processes the commands issued from `SaveChanges`.
- * **Transactions** means that `SaveChanges` is always atomic (meaning it either completely succeeds, or no changes are made to the database). There are also transaction related APIs to allow sharing transactions between context instances etc.
- * **Relational: Batching of statements** provides better performance by batching up multiple INSERT/UPDATE/DELETE commands into a single roundtrip to the database.
+  * **Basic save functionality** allows changes to entity instances to be persisted to the database.
+  * **Optimistic Concurrency** protects against overwriting changes made by another user since data was fetched from the database.
+  * **Async SaveChanges** can free up the current thread to process other requests while the database processes the commands issued from `SaveChanges`.
+  * **Transactions** means that `SaveChanges` is always atomic (meaning it either completely succeeds, or no changes are made to the database). There are also transaction related APIs to allow sharing transactions between context instances etc.
+  * **Relational: Batching of statements** provides better performance by batching up multiple INSERT/UPDATE/DELETE commands into a single roundtrip to the database.
 		
 * Query
- * **Basic LINQ support** provides the ability to use LINQ to retrieve data from the database.
- * **Mixed client/server evaluation** enables queries to contain logic that cannot be evaluated in the database, and must therefore be evaluated after the data is retrieved into memory.
- * **NoTracking** queries enables quicker query execution when the context does not need to monitor for changes to the entity instances (i.e. the results are read-only).
- * **Eager loading** provides the `Include` and `ThenInclude` methods to identify related data that should also be fetched when querying.
- * **Async query** can free up the current thread to process other requests while the database processes the query.
- * **Raw SQL queries** provides the `DbSet.FromSql` method to use raw SQL queries to fetch data. These queries can also be composed on using LINQ.
+  * **Basic LINQ support** provides the ability to use LINQ to retrieve data from the database.
+  * **Mixed client/server evaluation** enables queries to contain logic that cannot be evaluated in the database, and must therefore be evaluated after the data is retrieved into memory.
+  * **NoTracking** queries enables quicker query execution when the context does not need to monitor for changes to the entity instances (i.e. the results are read-only).
+  * **Eager loading** provides the `Include` and `ThenInclude` methods to identify related data that should also be fetched when querying.
+  * **Async query** can free up the current thread to process other requests while the database processes the query.
+  * **Raw SQL queries** provides the `DbSet.FromSql` method to use raw SQL queries to fetch data. These queries can also be composed on using LINQ.
 
 * Database schema management 		
- * **Database creation/deletion APIs** are mostly designed for testing where you want to quickly create/delete the database without using migrations.
- * **Relational database migrations** allow a relational database schema to evolve overtime as your model changes.
- * **Reverse engineer from database** scaffolds an EF model based on an existing relational database schema.
+  * **Database creation/deletion APIs** are mostly designed for testing where you want to quickly create/delete the database without using migrations.
+  * **Relational database migrations** allow a relational database schema to evolve overtime as your model changes.
+  * **Reverse engineer from database** scaffolds an EF model based on an existing relational database schema.
 
 * Database providers
- * **EntityFramework.SqlServer** connects to Microsoft SQL Server 2008 onwards.
- * **EntityFramework.Sqlite** connects to a SQLite 3 database.
- * **EntityFramework.InMemory** is designed to easily enable testing without connecting to a real database.
- * **3rd party providers** are available for other database engines. See [Database Providers](https://docs.microsoft.com/en-us/ef/core/providers/) for a complete list.
+  * **EntityFramework.SqlServer** connects to Microsoft SQL Server 2008 onwards.
+  * **EntityFramework.Sqlite** connects to a SQLite 3 database.
+  * **EntityFramework.InMemory** is designed to easily enable testing without connecting to a real database.
+  * **3rd party providers** are available for other database engines. See [Database Providers](https://docs.microsoft.com/en-us/ef/core/providers/) for a complete list.
 
 * Platforms
- * **Full .NET** includes Console, WPF, WinForms, ASP.NET 4, etc.
- * **.NET Core (including ASP.NET Core)** targeting both Full.NET and .NET Core on Windows, OSX, and Linux.
+  * **Full .NET** includes Console, WPF, WinForms, ASP.NET 4, etc.
+  * **.NET Core (including ASP.NET Core)** targeting both Full.NET and .NET Core on Windows, OSX, and Linux.
 
