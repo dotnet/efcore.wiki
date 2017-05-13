@@ -23,41 +23,41 @@ The things we think we need before we say EF Core is the recommended version of 
   * **Raw SQL queries for non-Model types** allows a raw SQL query to be used to populate types that are not part of the model (typically for denormalized view-model data).
 
 * Database schema management 
- * **Visual Studio wizard for reverse engineer**, that allows you to visually configure connection, select tables, etc. when creating a model from an existing database.
- * **Update model from database** allows a model that was previously reverse engineered from the database to be refreshed with changes made to the schema.
+  * **Visual Studio wizard for reverse engineer**, that allows you to visually configure connection, select tables, etc. when creating a model from an existing database.
+  * **Update model from database** allows a model that was previously reverse engineered from the database to be refreshed with changes made to the schema.
 
 * Modelling
- * **Complex/value types** are types that do not have a primary key and are used to represent a set of properties on an entity type.
- * **Stored procedure mapping** allows EF to use stored procedures to persist changes to the database (`FromSql` already provides good support for using a stored procedure to query).
- * **Improved view mapping** allows EF to automatically reverse engineer views from the database or maintain them using migrations.
+  * **Complex/value types** are types that do not have a primary key and are used to represent a set of properties on an entity type.
+  * **Stored procedure mapping** allows EF to use stored procedures to persist changes to the database (`FromSql` already provides good support for using a stored procedure to query).
+  * **Improved view mapping** allows EF to automatically reverse engineer views from the database or maintain them using migrations.
  
 ### High priority features
 
 There are many features on our backlog and this is by no means an exhaustive list. These features are high priority but we think EF Core would be a compelling release for the vast majority of applications without them
 
 * Modelling
- * **More flexible property mapping**, such as constructor parameters, get/set methods, property bags, etc.
- * **Visualizing a model** to see a graphical representation of the code-based model.
- * **Simple type conversions** such as string => xml.
- * **Spatial data types** such as SQL Server's `geography` & `geometry`.
- * **Many-to-many relationships** without join entity. You can already [model a many-to-many relationship with a join entity](https://docs.efproject.net/en/latest/modeling/relationships.html#many-to-many).
- * **Alternate inheritance mapping patterns** for relational databases, such as table per type (TPT) and table per concrete type TPC.
+  * **More flexible property mapping**, such as constructor parameters, get/set methods, property bags, etc.
+  * **Visualizing a model** to see a graphical representation of the code-based model.
+  * **Simple type conversions** such as string => xml.
+  * **Spatial data types** such as SQL Server's `geography` & `geometry`.
+  * **Many-to-many relationships** without join entity. You can already [model a many-to-many relationship with a join entity](https://docs.efproject.net/en/latest/modeling/relationships.html#many-to-many).
+  * **Alternate inheritance mapping patterns** for relational databases, such as table per type (TPT) and table per concrete type TPC.
 
 * CRUD
- * **Seed data** allows a set of data to be easily upserted.
- * **ETag-style concurrency token support** 
- * **Eager loading rules** allow a default set of related data to always be retrieved when an entity is queried.
- * **Filtered loading** allows a subset of related entities to be loaded.
- * **Simple command interception** provides an easy way to read/write commands before/after they are sent to the database.
+  * **Seed data** allows a set of data to be easily upserted.
+  * **ETag-style concurrency token support** 
+  * **Eager loading rules** allow a default set of related data to always be retrieved when an entity is queried.
+  * **Filtered loading** allows a subset of related entities to be loaded.
+  * **Simple command interception** provides an easy way to read/write commands before/after they are sent to the database.
 
 * Providers
- * **Azure Table Storage**
- * **Redis**
- * **Other non-relational databases**
+  * **Azure Table Storage**
+  * **Redis**
+  * **Other non-relational databases**
 
 * Platforms
- * **Universal Windows Platform (UWP)** currently works for local development but there are issues with the .NET Native tool chain that the EF and .NET Native teams are working to address.
- * **Xamarin** works in some scenarios but has not been fully tested as a supported scenario.
+  * **Universal Windows Platform (UWP)** currently works for local development but there are issues with the .NET Native tool chain that the EF and .NET Native teams are working to address.
+  * **Xamarin** works in some scenarios but has not been fully tested as a supported scenario.
 
 ## EF Core 2.0 (under development)
 
