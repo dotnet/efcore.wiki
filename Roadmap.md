@@ -1,6 +1,6 @@
 # Entity Framework Core (EF Core)
 
-Below is the schedule and roadmap for EF Core. Please note that these dates and feature plans are all subject to change. As with any project of this size it is difficult to predict exactly when things will land. Even so, we think it's important to be as open and transparent as possible about our plans so that our users can have the right expectations and create their plans accordingly.
+Below is the roadmap for EF Core. Please note that feature plans are all subject to change. As with any project of this size it is difficult to predict exactly when things will land. Even so, we think it's important to be as open and transparent as possible about our plans so that our users can have the right expectations and create their own plans accordingly.
 
 ## Schedule
 
@@ -14,7 +14,7 @@ We have provided a list of features that we think are important but are not yet 
 
 ### Critical O/RM features
 
-The things we think we need before we say EF Core is the recommended version of EF. Until we implement these features EF Core will be a valid option for many applications, especially on platforms such as UWP and .NET Core where EF6.x does not work, but for many applications the lack of these features will make EF6.x a better option.
+The things we think we need before we say EF Core is the recommended version of EF. Until we implement these features EF Core will be a valid option for many applications, especially on platforms such as UWP and .NET Core where EF6.x does not work, but for many applications the lack of these features will make EF6.x a better choice.
 
 * Query
  * **Improved translation** will enable more queries to successfully execute, with more logic being evaluated in the database (rather than in-memory).
@@ -29,7 +29,7 @@ The things we think we need before we say EF Core is the recommended version of 
 * Modelling
  * **Complex/value types** are types that do not have a primary key and are used to represent a set of properties on an entity type.
  * **Stored procedure mapping** allows EF to use stored procedures to persist changes to the database (`FromSql` already provides good support for using a stored procedure to query).
- * **View mapping** allows EF to map to database views.
+ * **Improved view mapping** allows EF to automatically reverse engineer views from the database or maintain them using migrations.
  
 ### High priority features
 
