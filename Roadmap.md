@@ -17,10 +17,10 @@ We have provided a list of features that we think are important but are not yet 
 The things we think we need before we say EF Core is the recommended version of EF. Until we implement these features EF Core will be a valid option for many applications, especially on platforms such as UWP and .NET Core where EF6.x does not work, but for many applications the lack of these features will make EF6.x a better choice.
 
 * Query
- * **Improved translation** will enable more queries to successfully execute, with more logic being evaluated in the database (rather than in-memory).
-  * **GroupBy translation** will move translation of the LINQ GroupBy operator to the database, rather than in-memory.
- * **Lazy loading** enables navigation properties to be automatically populated from the database when they are accessed.
- * **Raw SQL queries for non-Model types** allows a raw SQL query to be used to populate types that are not part of the model (typically for denormalized view-model data).
+  * **Improved translation** will enable more queries to successfully execute, with more logic being evaluated in the database (rather than in-memory).
+    * **GroupBy translation** will move translation of the LINQ GroupBy operator to the database, rather than in-memory.
+  * **Lazy loading** enables navigation properties to be automatically populated from the database when they are accessed.
+  * **Raw SQL queries for non-Model types** allows a raw SQL query to be used to populate types that are not part of the model (typically for denormalized view-model data).
 
 * Database schema management 
  * **Visual Studio wizard for reverse engineer**, that allows you to visually configure connection, select tables, etc. when creating a model from an existing database.
