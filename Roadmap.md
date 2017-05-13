@@ -17,17 +17,16 @@ We have provided a list of features that we think are important but are not yet 
 The things we think we need before we say EF Core is the recommended version of EF. Until we implement these features EF Core will be a valid option for many applications, especially on platforms such as UWP and .NET Core where EF6.x does not work, but for many applications the lack of these features will make EF6.x a better choice.
 
 * Query
-  * **Improved translation** will enable more queries to successfully execute, with more logic being evaluated in the database (rather than in-memory).
-    * **GroupBy translation** will move translation of the LINQ GroupBy operator to the database, rather than in-memory.
+  * **Improved translation** will enable more queries to successfully execute, with more logic being evaluated in the database (rather than in-memory). ***A lot of this has been completed for 2.0 Preview 1, the main exception being GroupBy translation***
   * **Lazy loading** enables navigation properties to be automatically populated from the database when they are accessed.
   * **Raw SQL queries for non-Model types** allows a raw SQL query to be used to populate types that are not part of the model (typically for denormalized view-model data).
 
 * Database schema management 
-  * **Visual Studio wizard for reverse engineer**, that allows you to visually configure connection, select tables, etc. when creating a model from an existing database.
+  * **Visual Studio wizard for reverse engineering**, that allows you to visually configure connection, select tables, etc. when creating a model from an existing database.
   * **Update model from database** allows a model that was previously reverse engineered from the database to be refreshed with changes made to the schema.
 
 * Modelling
-  * **Complex/value types** are types that do not have a primary key and are used to represent a set of properties on an entity type.
+  * **Complex/value types** are types that do not have a primary key and are used to represent a set of properties on an entity type. ***This is addressed by owned types and tables splitting support in EF Core 2.0. Part of it has been completed for Preview 1***
   * **Stored procedure mapping** allows EF to use stored procedures to persist changes to the database (`FromSql` already provides good support for using a stored procedure to query).
   * **Improved view mapping** allows EF to automatically reverse engineer views from the database or maintain them using migrations.
  
@@ -47,7 +46,7 @@ There are many features on our backlog and this is by no means an exhaustive lis
   * **Seed data** allows the database to be automatically populated with initial data during migrations.
   * **ETag-style concurrency token support** provides a uniform coding pattern for managing concurrency that is independent of the configuration of the model.
   * **Eager loading rules** allow a default set of related data to always be retrieved when an entity is queried.
-  * **Filtered loading** allows a subset of related entities to be loaded.
+  * **Filtered loading** allows a subset of related entities to be loaded. ***This has been addressed by global query filters in EF Core 2.0 Preview 1***
   * **Simple command interception** provides an easy way to read/write commands before/after they are sent to the database.
 
 * Providers
