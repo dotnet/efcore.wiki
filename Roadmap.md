@@ -86,7 +86,7 @@ Features in which we made some progress but are at risk of not being completed o
 
 Features originally considered but for which we have made no progress and are essentially postponed:
 
-* **Raw SQL queries for non-entity types ([#1862](https://github.com/aspnet/EntityFramework/issues/1862))** - This work hinges on the complex type feature.
+* **Raw SQL queries for non-entity types ([#1862](https://github.com/aspnet/EntityFramework/issues/1862))** - Enables executing queries with ad-hoc mappings to types that are not in the model.
 * **Azure Search integration** - Allows you to make use of search indexes in Azure Search when querying data. Transparently synchronizes index data during data update operations.
 * **Update model from database ([#831](https://github.com/aspnet/EntityFramework/issues/831))** - Allows you to incrementally update a model, that was previously reverse engineered from a database, with changes that were since made to the database schema. This allows you to update the model to match the current schema, without loosing any changes that were manually made to the model after it was reverse engineered.
 * **Life-cycle hooks ([#626](https://github.com/aspnet/EntityFramework/issues/626))** - Including events for when entity are created (`ObjectMaterialized` from EF6.x), database command interception, running an additional command on connection open.     
