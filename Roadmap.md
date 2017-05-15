@@ -10,11 +10,11 @@ The schedule for EF Core is in-sync with the .NET Core and ASP.NET Core schedule
 
 Because EF Core is a new code base, the presence of a feature in Entity Framework 6.x does not mean that the feature is implemented in EF Core. For more information, see [Compare EF Core & EF6.x](https://docs.microsoft.com/en-us/ef/efcore-and-ef6/index)
 
-We have provided a list of features that we think are important but are not yet implemented. This is by no means an exhaustive list, but calls out some of the important features that are not yet implemented in EF Core.
+We have provided a list of features that we think are important but are not yet implemented. This is by no means an exhaustive list.
 
 ### Critical O/RM features
 
-The things we think we need before we say EF Core is the recommended version of EF. Until we implement these features EF Core will be a valid option for many applications, especially on platforms such as UWP and .NET Core where EF6.x does not work, but for many applications the lack of these features will make EF6.x a better choice.
+These are things we think we need before we can say EF Core is the recommended version of EF for everyone. Until we implement these features, although EF Core will be a valid option for many applications (especially on platforms like .NET Core where EF6.x does not work), for many applications the lack of these features will make EF6.x a better choice.
 
 * Query
   * **Improved translation** will enable more queries to successfully execute, with more logic being evaluated in the database (rather than in-memory) and less data being unnecessarily retrieved from the database. ***A lot of this has been completed for 2.0 Preview 1, with the main exception being GroupBy translation***
