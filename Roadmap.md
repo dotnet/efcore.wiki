@@ -77,7 +77,7 @@ Additional features that we expect to complete for RTM:
 
 * **Only one provider per model [#7166](https://github.com/aspnet/EntityFramework/issues/7166))** - Significantly augments how providers can interact with the model and simplifies how conventions, annotations and fluent APIs work with different providers.
 * **Consolidated logging and diagnostics ([#218](https://github.com/aspnet/EntityFramework/issues/218), [#7217](https://github.com/aspnet/EntityFramework/issues/7217) and others)**
-* **Application Insights integration ([#8272](https://github.com/aspnet/EntityFramework/issues/8272))** - To provide easier access to information that helps improve and debug applications.
+* **Application Insights integration ([#8272](https://github.com/aspnet/EntityFramework/issues/8272))** - To provide easier access to diagnostics information that helps improve and debug applications.
 
 Features in which we made some progress but are at risk of not being completed on time for RTM:
 
