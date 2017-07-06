@@ -1,6 +1,6 @@
 ## Warning: Stabilization is happening...
 
-Because everything is in pre-release state, so things are hard to get working reliably. If you end up with a VS that kind of works and kind of runs tests, then that's about the best that can be hoped for right now.
+Because everything is in pre-release state, things are hard to get working reliably. If you end up with a VS that kind of works and kind of runs tests, then that's about the best that can be hoped for right now.
 
 ## Prerequisites
 In order to work with the code base, you'll first need to install the following.
