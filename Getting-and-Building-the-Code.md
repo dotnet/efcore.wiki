@@ -1,7 +1,12 @@
+## Warning: Stabilization is happening...
+
+Because everything is in pre-release state, so things are hard to get working reliably. If you end up with a VS that kind of works and kind of runs tests, then that's about the best that can be hoped for right now.
+
 ## Prerequisites
 In order to work with the code base, you'll first need to install the following.
 
-* **Visual Studio 2015**
+* [**Visual Studio 2017 15.3 Preview 3**](https://www.visualstudio.com/vs/preview/)
+* [**.NET Core 2.0 Preview 2 SDK**](https://github.com/dotnet/core/blob/master/release-notes/download-archives/2.0.0-preview2-download.md)
 
 ## Clone the repository
 Using your favorite [git](http://git-scm.com/) client, clone the repository.
@@ -11,18 +16,10 @@ git clone https://github.com/aspnet/EntityFramework.git
 ```
 
 ## Build from Visual Studio
-Before opening the solution, you'll need run the following from Command Prompt.
-Navigate to the root directory of the solution (~"/EntityFramework") in your command prompt, and issue the command:
+* *Do not build on the command line first!* If you have built on the command line, then `git clean -xdf` or similar to clean the solution.
+* Make sure that NuGet Package Restore is turned on by default. You'll likely get better perf if you turn of automatic package restore while working.
 
-``` Batchfile
-build initialize
-```
-
-This will download the [NuGet](http://www.nuget.org/) packages that we depend on, and reference them from the projects.
-
-You should be able to open the solution in Visual Studio now.
-
-**Solving common `build initialize` errors**
+**Solving common build errors**
 
 1. Check that the package source URLs listed in the Nuget.config file in the root of the repository are accessible.
 2. Clean the source directory. `git clean -xid` will clean files in the EF source directory. 
@@ -31,7 +28,7 @@ You should be able to open the solution in Visual Studio now.
 
 ### Run tests
 
-Our tests are written using [xUnit.net 2.0](https://github.com/xunit/xunit), and can be run [TestDriven.Net](http://www.testdriven.net/). Given the rapid iteration of the pre-release platform we are building on top of, we do not ensure that other test runners work. Once things stabilize, we will support other test runners. 
+Our tests are written using [xUnit.net 2.0](https://github.com/xunit/xunit), and can be run [TestDriven.Net](http://www.testdriven.net/), although it is hard to get this working with the latest VS pre-release version. The ReSharper test runner works better for some people. Given the rapid iteration of the pre-release platform we are building on top of, we do not ensure that other test runners work. Once things stabilize, we will support other test runners. 
 
 ## Build from Command Prompt
 You can also build and run tests from Command Prompt using the following.
