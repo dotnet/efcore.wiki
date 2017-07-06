@@ -17,13 +17,13 @@ git clone https://github.com/aspnet/EntityFramework.git
 
 ## Build from Visual Studio
 * *Do not build on the command line first!* If you have built on the command line, then `git clean -xdf` or similar to clean the solution.
-* Make sure that NuGet Package Restore is turned on by default. You'll likely get better perf if you turn of automatic package restore while working.
+* Make sure that NuGet Package Restore is turned on by default. You'll likely get better perf if you turn on automatic package restore while working.
 
 **Solving common build errors**
 
 1. Check that the package source URLs listed in the Nuget.config file in the root of the repository are accessible.
 2. Clean the source directory. `git clean -xid` will clean files in the EF source directory. 
-3. Clear nuget packages and caches. `nuget.exe locals -clear all` will delete the NuGet caches. (You can get nuget.exe from <https://dist.nuget.org/index.html>).
+3. Clear nuget packages and caches. `nuget.exe locals all -clear` will delete the NuGet caches. (You can get nuget.exe from <https://dist.nuget.org/index.html> or use `dotnet nuget`).
 4. Reinstall .NET Core CLI. Our build script automatically installs a version to `%LOCALAPPDATA%\Microsoft\dotnet`.
 
 ### Run tests
