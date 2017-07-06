@@ -17,7 +17,7 @@ git clone https://github.com/aspnet/EntityFramework.git
 
 ## Build from Visual Studio
 * *Do not build on the command line first!* If you have built on the command line, then `git clean -xdf` or similar to clean the solution.
-* Make sure that NuGet Package Restore is turned on by default. You'll likely get better perf if you turn on automatic package restore while working.
+* Either use dotnet restore (do not use the build command) on the command line to restore NuGet packages, or make sure that NuGet Package Restore is turned on in Visual Studio. You'll likely get better perf if you turn off automatic package restore while working.
 
 **Solving common build errors**
 
