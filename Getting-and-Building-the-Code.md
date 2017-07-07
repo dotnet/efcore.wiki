@@ -3,7 +3,7 @@
 Because everything is in pre-release state, things are hard to get working reliably. If you end up with a VS that kind of works and kind of runs tests, then that's about the best that can be hoped for right now.
 
 ## Prerequisites
-In order to work with the code base, you'll first need to install the following.
+In order to work with the code base, you'll first need to install the following (order seems to matter):
 
 * [**Visual Studio 2017 15.3 Preview 3**](https://www.visualstudio.com/vs/preview/)
 * [**.NET Core 2.0 Preview 2 SDK**](https://github.com/dotnet/core/blob/master/release-notes/download-archives/2.0.0-preview2-download.md)
