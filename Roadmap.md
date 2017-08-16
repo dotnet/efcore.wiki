@@ -18,12 +18,12 @@ These are things we think we need before we can say EF Core is the recommended v
 
 * Query
   * **Improved translation** will enable more queries to successfully execute, with more logic being evaluated in the database (rather than in-memory) and less data being unnecessarily retrieved from the database. ***A lot of this has been completed for 2.0 Preview 1, with the main exception being GroupBy translation***
-  * **Lazy loading** enables navigation properties to be automatically populated from the database when they are accessed.
+  * **Lazy loading ([#3797](https://github.com/aspnet/EntityFramework/issues/3797))** enables navigation properties to be automatically populated from the database when they are accessed. 
   * **Raw SQL queries for non-Model types** allows a raw SQL query to be used to populate types that are not part of the model (typically for denormalized view-model data).
 
 * Database schema management 
-  * **Visual Studio wizard for reverse engineering**, that allows you to visually configure connection, select tables, etc. when creating a model from an existing database.
-  * **Update model from database** allows a model that was previously reverse engineered from the database to be refreshed with changes made to the schema.
+  * **Visual Studio wizard for reverse engineering ([#5837](https://github.com/aspnet/EntityFramework/issues/5837))**, that allows you to visually configure connection, select tables, etc. when creating a model from an existing database.
+  * **Update model from database ([#831](https://github.com/aspnet/EntityFramework/issues/831))** allows a model that was previously reverse engineered from the database to be refreshed with changes made to the schema.
 
 * Modelling
   * **Complex/value types** are types that do not have a primary key and are used to represent a set of properties on an entity type. ***This is addressed by owned types and tables splitting support in EF Core 2.0. Part of it has been completed for Preview 1***
@@ -39,11 +39,11 @@ There are many features on our backlog and this is by no means an exhaustive lis
   * **Simple type conversions** such as string => xml.
   * **Many-to-many relationships** without join entity. You can already [model a many-to-many relationship with a join entity](https://docs.efproject.net/en/latest/modeling/relationships.html#many-to-many).
   * **Alternate inheritance mapping patterns** for relational databases, such as table per type (TPT) and table per concrete type TPC.
-  * **Spatial data types** such as SQL Server's `geography` & `geometry`.
-  * **Visualizing a model** to see a graphical representation of the code-based model.
+  * **Spatial data types ([#1100](https://github.com/aspnet/EntityFramework/issues/1100))** such as SQL Server's `geography` & `geometry`.
+  * **Visualizing a model ([#1027](https://github.com/aspnet/EntityFramework/issues/1027))** to see a graphical representation of the code-based model.
 
 * CRUD
-  * **Seed data** allows the database to be automatically populated with initial data during migrations.
+  * **Seed data ([#629](https://github.com/aspnet/EntityFramework/issues/629))** allows the database to be automatically populated with initial data during migrations.
   * **ETag-style concurrency token support** provides a uniform coding pattern for managing concurrency that is independent of the configuration of the model.
   * **Eager loading rules** allow a default set of related data to always be retrieved when an entity is queried.
   * **Filtered loading** allows a subset of related entities to be loaded. ***This has been addressed by global query filters in EF Core 2.0 Preview 1***
