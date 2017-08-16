@@ -27,7 +27,7 @@ These are things we think we need before we can say EF Core is the recommended v
 
 * Modelling
   * **Complex/value types** are types that do not have a primary key and are used to represent a set of properties on an entity type. ***This is addressed by owned types and tables splitting support in EF Core 2.0. Part of it has been completed for Preview 1***
-  * **Stored procedure mapping** allows EF to use stored procedures to persist changes to the database (`FromSql` already provides good support for using a stored procedure to query).
+  * **Stored procedure mapping ([#245](https://github.com/aspnet/EntityFramework/issues/245))** allows EF to use stored procedures to persist changes to the database (`FromSql` already provides good support for using a stored procedure to query).
   * **Improved view mapping** allows EF to automatically reverse engineer views from the database or maintain them using migrations.
  
 ### High priority features
@@ -35,8 +35,8 @@ These are things we think we need before we can say EF Core is the recommended v
 There are many features on our backlog and this is by no means an exhaustive list. These features are high priority but we think EF Core would be a compelling release for the vast majority of applications without them:
 
 * Modelling
-  * **More flexible property mapping**, such as constructor parameters, get/set methods, property bags, etc.
-  * **Simple type conversions** such as string => xml.
+  * **More flexible property mapping ([#240](https://github.com/aspnet/EntityFramework/issues/240))**, such as constructor parameters, get/set methods, property bags, etc.
+  * **Simple type conversions ([#242](https://github.com/aspnet/EntityFramework/issues/242))** such as string => xml.
   * **Many-to-many relationships ([#1368](https://github.com/aspnet/EntityFramework/issues/1368))** without join entity. You can already [model a many-to-many relationship with a join entity](https://docs.efproject.net/en/latest/modeling/relationships.html#many-to-many).
   * **Alternate inheritance mapping patterns** for relational databases, such as table per type (TPT) and table per concrete type TPC.
   * **Spatial data types ([#1100](https://github.com/aspnet/EntityFramework/issues/1100))** such as SQL Server's `geography` & `geometry`.
