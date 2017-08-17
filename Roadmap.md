@@ -75,7 +75,6 @@ There are many features on our backlog and this is by no means an exhaustive lis
   * **Data Seeding ([#629](https://github.com/aspnet/EntityFramework/issues/629))** allows specifying an initial set of data to be used to populate the database.
   * **ETag-style concurrency token support** provides a uniform coding pattern for managing concurrency that is independent of the configuration of the model.
   * **Eager loading rules** allow a default set of related data to always be retrieved when an entity is queried.
-  * **Filtered loading** allows a subset of related entities to be loaded. ***This has been addressed by global query filters in EF Core 2.0 Preview 1***
   * **Simple command interception (part of [#626](https://github.com/aspnet/EntityFrameworkCore/issues/626))** provides an easy way to read/write commands before/after they are sent to the database.
 
 * Providers
