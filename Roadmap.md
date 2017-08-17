@@ -12,7 +12,7 @@ The schedule for EF Core is in-sync with the .NET Core and ASP.NET Core schedule
 
 * [GroupBy translation](https://github.com/aspnet/EntityFrameworkCore/issues/2341)
 * [System.Transactions support](https://github.com/aspnet/EntityFrameworkCore/issues/5595)
-* [CosmosDB provider](https://github.com/aspnet/EntityFrameworkCore/issues/8443)
+* [Cosmos DB provider](https://github.com/aspnet/EntityFrameworkCore/issues/8443)
 * [UWP testing](https://github.com/aspnet/EntityFrameworkCore/issues/9281)
 * [Always Encrypted testing](https://github.com/aspnet/EntityFrameworkCore/issues/9193)
 * [Initial column ordering in migrations and EnsureCreated](https://github.com/aspnet/EntityFrameworkCore/issues/2272)
