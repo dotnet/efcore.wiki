@@ -8,7 +8,7 @@ The schedule for EF Core is in-sync with the .NET Core and ASP.NET Core schedule
 
 ## Next release: EF Core 2.1
 
-### Features we have committed to complete:
+### Features we have committed to complete
 
 * [GroupBy translation](https://github.com/aspnet/EntityFrameworkCore/issues/2341)
 * [System.Transactions support](https://github.com/aspnet/EntityFrameworkCore/issues/5595)
@@ -19,7 +19,9 @@ The schedule for EF Core is in-sync with the .NET Core and ASP.NET Core schedule
 * [Include for derived types](https://github.com/aspnet/EntityFrameworkCore/issues/3910)
 * [Richer Application Insights integration](https://github.com/aspnet/EntityFrameworkCore/issues/8272)
 
-### Stretch goals (we will do our best to complete or at least make good progress on these):
+### Stretch goals 
+
+We will do our best to complete or at least make good progress on these:
 
 * [Lazy loading](https://github.com/aspnet/EntityFrameworkCore/issues/3797)
 * [Read-only view types in the model](https://github.com/aspnet/EntityFrameworkCore/issues/9290) 
