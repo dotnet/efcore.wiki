@@ -17,7 +17,7 @@ The schedule for EF Core is in-sync with the .NET Core and ASP.NET Core schedule
 * [Always Encrypted testing](https://github.com/aspnet/EntityFrameworkCore/issues/9193)
 * [Initial column ordering in migrations and EnsureCreated](https://github.com/aspnet/EntityFrameworkCore/issues/2272)
 * [Include for derived types](https://github.com/aspnet/EntityFrameworkCore/issues/3910)
-* [Richer Application Insights integration for EF Core](https://github.com/aspnet/EntityFrameworkCore/issues/8272)
+* [Richer Application Insights integration](https://github.com/aspnet/EntityFrameworkCore/issues/8272)
 
 ### Stretch goals (we will do our best to complete or at least make good progress on these):
 
