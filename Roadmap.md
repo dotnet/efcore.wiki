@@ -8,7 +8,7 @@ The schedule for EF Core is in-sync with the .NET Core and ASP.NET Core schedule
 
 ## Backlog
 
-Because EF Core is a new code base, the presence of a feature in Entity Framework 6.x does not mean that the feature is implemented in EF Core. For more information, see [Compare EF Core & EF6.x](https://docs.microsoft.com/en-us/ef/efcore-and-ef6/index)
+Because EF Core is a new code base, the presence of a feature in Entity Framework 6 does not mean that the feature is implemented in EF Core. For more information, see [Compare EF Core & EF6](https://docs.microsoft.com/en-us/ef/efcore-and-ef6/index)
 
 We have provided a list of features that we think are important but are not yet implemented. This is by no means an exhaustive list.
 
@@ -17,16 +17,15 @@ We have provided a list of features that we think are important but are not yet 
 These are things we think we need before we can say EF Core is the recommended version of EF for everyone. Until we implement these features, although EF Core will be a valid option for many applications (especially on platforms like .NET Core where EF6.x does not work), for many applications the lack of these features will make EF6.x a better choice.
 
 * Query
-  * **Improved translation** will enable more queries to successfully execute, with more logic being evaluated in the database (rather than in-memory) and less data being unnecessarily retrieved from the database. ***A lot of this has been completed for 2.0 Preview 1, with the main exception being GroupBy translation***
+  * **GroupBy translation ([#2341](https://github.com/aspnet/EntityFrameworkCore/issues/2341))** enables the translation to of the LINQ GroupBy operator to SQL GROUP BY in cases in which the semantics match, in particular when used with aggregate functions.
   * **Lazy loading ([#3797](https://github.com/aspnet/EntityFramework/issues/3797))** enables navigation properties to be automatically populated from the database when they are accessed. 
-  * **Raw SQL queries for non-Model types** allows a raw SQL query to be used to populate types that are not part of the model (typically for denormalized view-model data).
+  * **Raw SQL queries for non-Model types([#1862](https://github.com/aspnet/EntityFrameworkCore/issues/1862))**  allows a raw SQL query to be used to populate types that are not part of the model (typically for denormalized view-model data).
 
 * Database schema management 
   * **Visual Studio wizard for reverse engineering ([#5837](https://github.com/aspnet/EntityFramework/issues/5837))**, that allows you to visually configure connection, select tables, etc. when creating a model from an existing database.
   * **Update model from database ([#831](https://github.com/aspnet/EntityFramework/issues/831))** allows a model that was previously reverse engineered from the database to be refreshed with changes made to the schema.
 
 * Modelling
-  * **Complex/value types** are types that do not have a primary key and are used to represent a set of properties on an entity type. ***This is addressed by owned types and tables splitting support in EF Core 2.0. Part of it has been completed for Preview 1***
   * **Stored procedure mapping ([#245](https://github.com/aspnet/EntityFramework/issues/245))** allows EF to use stored procedures to persist changes to the database (`FromSql` already provides good support for using a stored procedure to query).
   * **Improved view mapping** allows EF to automatically reverse engineer views from the database or maintain them using migrations.
  
@@ -58,30 +57,29 @@ There are many features on our backlog and this is by no means an exhaustive lis
   * **Universal Windows Platform (UWP)** currently works for local development but there are issues with the .NET Native tool chain that the EF and .NET Native teams are working to address.
   * **Xamarin** works in some scenarios but has not been fully tested as a supported scenario.
 
-## EF Core 2.0 (under development)
+## EF Core 2.0 
 
-Major features that have been completed for Preview 1:
+Major features that have been completed:
 
 * **Simplification of architecture for services and providers ([#7457](https://github.com/aspnet/EntityFramework/issues/7457))** - Allows EF Core and its providers to use DI in a simpler and more efficient way.
+* **Owned types** are types that have a strong dependency relationship with another type, the owner. Conceptually their identity is dependent on the identity of the owner. This feature enables having the same .NET class reused in different parts of the model and mapped to different relational tables. It is used to also support a superset of the scenarios that were supposed by complex types in EF6 ([#246](https://github.com/aspnet/EntityFramework/issues/246)). 
+* **Table splitting**: allows two ore more entity types that have a 1:0..1 relationship to be mapped to different columns in the same table. In combination with owned types, it allows properties of owned type to be store inline with the properties of the owner. 
 * **GroupJoin improvements ([#2546](https://github.com/aspnet/EntityFramework/issues/2546))** - This work improves the SQL that is generated for group joins. Group joins are most often a result of sub-queries on optional navigation properties.
 * **Improved LINQ Translation (various issues)** - Enables more queries to successfully execute, with more logic being evaluated in the database (rather than in-memory) and less data unnecessarily being retrieved from the database.
 * **EF.Functions.Like() ([#2850](https://github.com/aspnet/EntityFramework/issues/2850))** - Allows for string matching with wildcards to be translated to SQL or evaluated in memory.
-* **Owned entities and table splitting (to enable complex type and/or value object patterns) ([#246](https://github.com/aspnet/EntityFramework/issues/246))** - Allows mapping types that do not posses their own identity but are always dependent on other objects and mapping them to the same table as their parent objects.
 * **Global query filters ([#5774](https://github.com/aspnet/EntityFramework/issues/5774))** - Allows a vertical filter to be configured for an entity type. This filter then applies to all queries, including eager loading (i.e. `Include()`).
- * **Context Pooling ([#6923](https://github.com/aspnet/EntityFramework/issues/6923))** - Provides a performance boost by enabling `DbContext` instances to be reused instead of always being created from scratch.
-* **Manually compiled queries ([#8449](https://github.com/aspnet/EntityFramework/issues/8449))** - Allow for query expressions to be associated with a delegate so that they can be compiled once and executed multiple times without incurring in the cost of cache key computations and cache lookups.
+ * **DbContext Pooling ([#6923](https://github.com/aspnet/EntityFramework/issues/6923))** - Provides a performance boost by enabling `DbContext` instances to be reused instead of always being created from scratch.
+* **Explicitly compiled queries ([#8449](https://github.com/aspnet/EntityFramework/issues/8449))** - Allow for query expressions to be associated with a delegate so that they can be compiled once and executed multiple times without incurring in the cost of cache key computations and cache lookups.
 * **Move SQLite provider to SQLitePCL.raw ([Microsoft.Data.Sqlite#21](https://github.com/aspnet/Microsoft.Data.Sqlite/issues/21))** - This gives us a more robust solution in Microsoft.Data.Sqlite for distributing native SQLite binaries on different platforms.
-* **IEntityTypeConfiguration<TEntity> ([#2805](https://github.com/aspnet/EntityFramework/issues/2805))** - Allows Fluent API configuration for an entity to be factored into a class.
-
-Additional features that we expect to complete for RTM:
-
+* **Self-contained type mappings ([#7434](https://github.com/aspnet/EntityFramework/issues/7434))** - Makes it simpler to extend the type mapper to handle additional types, by allowing fluent API configuration for an entity to be factored into a class that implements `IEntityTypeConfiguration<TEntity>`.
+* **String interpolation in raw SQL queries** - Allows interpolated strings to be correctly parameterized when passed to `FromSql` and `ExecuteSqlCommand`.
 * **Only one provider per model [#7166](https://github.com/aspnet/EntityFramework/issues/7166))** - Significantly augments how providers can interact with the model and simplifies how conventions, annotations and fluent APIs work with different providers.
 * **Consolidated logging and diagnostics ([#218](https://github.com/aspnet/EntityFramework/issues/218), [#7217](https://github.com/aspnet/EntityFramework/issues/7217) and others)**
-* **Application Insights integration ([#8272](https://github.com/aspnet/EntityFramework/issues/8272))** - To provide easier access to diagnostics information that helps improve and debug applications.
+* **Hooks for pluralization and singularization in reversen engineering** allows for a developer to register a design-time service that performs pluralization and singularization of table names into entity type and navigation property names. 
 
-Features in which we made some progress but are at risk of not being completed on time for RTM:
+Features in which we made some progress but didn't complete for RTM:
 
-* **Self-contained type mappings ([#7434](https://github.com/aspnet/EntityFramework/issues/7434))** - Makes it simpler to extend the type mapper to handle additional types.
+* **Application Insights integration ([#8272](https://github.com/aspnet/EntityFramework/issues/8272))** - To provide easier access to diagnostics information that helps improve and debug applications. In the current state logging events produced by EF Core are visible, but there is richer integration with dependency collection that is not complete.
 * **Data seeding ([#629](https://github.com/aspnet/EntityFramework/issues/629))** - Allow initial data for database to be specified in the model and automatically populated in the database.
 
 Features originally considered but for which we have made no progress and are essentially postponed:
