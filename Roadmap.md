@@ -6,9 +6,33 @@ Below is the roadmap for EF Core. Please note that feature plans are all subject
 
 The schedule for EF Core is in-sync with the .NET Core and ASP.NET Core schedule [which you can find here](https://github.com/aspnet/Home/wiki/Roadmap). 
 
-## Released versions
+## Next release: EF Core 2.1
 
-Information about [features included in past releases](https://docs.microsoft.com/en-us/ef/core/what-is-new/) has been moved to the documentation.
+### Features we have committed to complete:
+
+* [GroupBy translation](https://github.com/aspnet/EntityFrameworkCore/issues/2341)
+* [System.Transactions support](https://github.com/aspnet/EntityFrameworkCore/issues/5595)
+* [CosmosDB provider](https://github.com/aspnet/EntityFrameworkCore/issues/8443)
+* [UWP testing](https://github.com/aspnet/EntityFrameworkCore/issues/9281)
+* [Always Encrypted testing](https://github.com/aspnet/EntityFrameworkCore/issues/9193)
+* [Initial column ordering in migrations and EnsureCreated](https://github.com/aspnet/EntityFrameworkCore/issues/2272)
+* [Include for derived types](https://github.com/aspnet/EntityFrameworkCore/issues/3910)
+* [Richer Application Insights integration for EF Core](https://github.com/aspnet/EntityFrameworkCore/issues/8272)
+
+### Stretch goals (we will do our best to complete or at least make good progress on these):
+
+* [Lazy loading](https://github.com/aspnet/EntityFrameworkCore/issues/3797)
+* [Read-only view types in the model](https://github.com/aspnet/EntityFrameworkCore/issues/9290) 
+* [Type conversions](https://github.com/aspnet/EntityFrameworkCore/issues/242)
+* [Data seeding](https://github.com/aspnet/EntityFrameworkCore/issues/629)
+* [Some lifecyle hooks (e.g. object materialized, connection opened)](https://github.com/aspnet/EntityFrameworkCore/issues/626)
+* [Reduce n+1 queries](https://github.com/aspnet/EntityFrameworkCore/issues/9282)
+* [Consolidate navigation processing in query](https://github.com/aspnet/EntityFrameworkCore/issues/7773)
+* [Update model from database](https://github.com/aspnet/EntityFrameworkCore/issues/831)
+
+## Past Releases
+
+Information about [features included in past releases](https://docs.microsoft.com/en-us/ef/core/what-is-new/) has been moved to the product documentation.
 
 ## Backlog
 
