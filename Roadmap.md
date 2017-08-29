@@ -1,5 +1,3 @@
-# Entity Framework Core (EF Core)
-
 Below is the roadmap for EF Core. Please note that feature plans are all subject to change. As with any project of this size it is difficult to predict exactly when things will land. Even so, we think it's important to be as open and transparent as possible about our plans so that our users can have the right expectations and create their own plans accordingly.
 
 ## Schedule
@@ -39,9 +37,15 @@ Information about [features included in past releases](https://docs.microsoft.co
 
 ## Backlog
 
-Because EF Core is a new code base, the presence of a feature in Entity Framework 6 does not mean that the feature is implemented in EF Core. For more information, see [Compare EF Core & EF6](https://docs.microsoft.com/en-us/ef/efcore-and-ef6/index)
+We use the [Backlog Milestone](https://github.com/aspnet/EntityFrameworkCore/issues?q=is%3Aopen+is%3Aissue+milestone%3ABacklog+sort%3Areactions-%2B1-desc) in our issue tracker to maintain a detailed list of issues and features. Customers can comment and up-vote these.
 
-We have provided a list of features that we think are important but are not yet implemented. This is by no means an exhaustive list.
+We tend to leave issues open that we reasonably expect we will work on at some point, or that someone of the community could tackle, but that does not imply a specific intent to resolve them in a specific timeframe until we assign them to a specific milestone as part of our [release planning process](release-planning-process). 
+
+Even then, plans can change: Priorities can change, release schedules change, resources change… everything changes. We don’t have enough information about the future to be able to say that feature X will be resolved by time/release Y. But if we plan to never implement a feature, then we’ll close the issue. So if an issue is open, then we likely plan to get to it at some point.
+
+Because EF Core is a new codebase, the presence of a feature in Entity Framework 6 does not mean that the feature is implemented in EF Core. For more information, see [Compare EF Core & EF6](https://docs.microsoft.com/en-us/ef/efcore-and-ef6/index)
+
+We have defined a list of features that we think are important but are not yet implemented. This is by no means an exhaustive list.
 
 ### Critical O/RM features
 
