@@ -40,7 +40,7 @@ build /t:Package
 1. Check that the package source URLs listed in the Nuget.config file in the root of the repository are accessible.
 2. Clean the source directory. `git clean -xid` will clean files in the EF source directory. 
 3. Clear nuget packages and caches. `nuget.exe locals all -clear` will delete the NuGet caches. (You can get nuget.exe from <https://dist.nuget.org/index.html> or use `dotnet nuget`).
-4. Reinstall .NET Core CLI. Our build script automatically installs a version to `%LOCALAPPDATA%\Microsoft\dotnet`.
+4. Reinstall .NET Core CLI. Our build script automatically installs a version to `%USERPROFILE%\.dotnet`.
 
 ### Run tests
 
