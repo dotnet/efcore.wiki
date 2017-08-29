@@ -1,23 +1,39 @@
-## Warning: Stabilization is happening...
-
-Because everything is in pre-release state, things are hard to get working reliably. If you end up with a VS that kind of works and kind of runs tests, then that's about the best that can be hoped for right now.
-
 ## Prerequisites
-In order to work with the code base, you'll first need to install the following (order seems to matter):
+The following prerequisites are required to work with the EF Core code:
 
-* [**Visual Studio 2017 15.3 Preview 3**](https://www.visualstudio.com/vs/preview/)
-* [**.NET Core 2.0 Preview 2 SDK**](https://github.com/dotnet/core/blob/master/release-notes/download-archives/2.0.0-preview2-download.md)
+* [**Visual Studio 2017 15.3**](https://www.visualstudio.com/downloads/)
+* [**.NET Core 2.0 SDK**](https://github.com/dotnet/core/blob/master/release-notes/download-archives/2.0.0-download.md)
 
 ## Clone the repository
 Using your favorite [git](http://git-scm.com/) client, clone the repository.
 
 ``` Batchfile
-git clone https://github.com/aspnet/EntityFramework.git
+git clone https://github.com/aspnet/EntityFrameworkCore.git
+```
+
+## Build initialization
+
+Run at least the following before using Visual Studio for the first time:
+
+``` Batchfile
+build /t:Compile
+```
+
+If you get a warning about putting the new SDK in your Path, then make sure to do that before opening Visual Studio.
+
+## Build from the command line
+To build and run tests:
+``` Batchfile
+build
+```
+To build and create packages without running tests:
+``` Batchfile
+build /t:Package
 ```
 
 ## Build from Visual Studio
-* *Do not build on the command line first!* If you have built on the command line, then `git clean -xdf` or similar to clean the solution.
-* Either use dotnet restore (do not use the build command) on the command line to restore NuGet packages, or make sure that NuGet Package Restore is turned on in Visual Studio. You'll likely get better perf if you turn off automatic package restore while working.
+* Just open the .sln file. (After running the build initialization from the command line and updating your Path if needed.)
+* NuGet packages will already have been restored, so you can switch off auto package restore in Visual Studio.
 
 **Solving common build errors**
 
@@ -28,10 +44,10 @@ git clone https://github.com/aspnet/EntityFramework.git
 
 ### Run tests
 
-Our tests are written using [xUnit.net 2.0](https://github.com/xunit/xunit), and can be run [TestDriven.Net](http://www.testdriven.net/), although it is hard to get this working with the latest VS pre-release version. The ReSharper test runner works better for some people. Given the rapid iteration of the pre-release platform we are building on top of, we do not ensure that other test runners work. Once things stabilize, we will support other test runners. 
+Our tests are written using [xUnit.net 2.0](https://github.com/xunit/xunit), and can be run [TestDriven.Net](http://www.testdriven.net/). You may need to [tweak the TestDriven.NET installation](https://github.com/jcansdale/TestDriven.Net-Issues/issues/76#issuecomment-288583932) to get it working with the latest VS.
 
-## Build from Command Prompt
-You can also build and run tests from Command Prompt using the following.
-``` Batchfile
-build
-```
+Other test runners may also work--people have had luck with the ReSharper test runner and the CodeRush runner.
+
+### ReSharper
+
+Some people on the team use [ReSharper](https://www.jetbrains.com/resharper/download/) to increase productivity. Currently the EAP builds of the latest release seem to be working well. Some people see better performance if ReSharper testing support is disabled.
