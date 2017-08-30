@@ -2,7 +2,7 @@
 The following prerequisites are required to work with the EF Core code:
 
 * [**Visual Studio 2017 15.3**](https://www.visualstudio.com/downloads/)
-* [**.NET Core 2.0 SDK**](https://github.com/dotnet/core/blob/master/release-notes/download-archives/2.0.0-download.md)
+* [**.NET Core 2.0 SDK**](https://www.microsoft.com/net/download/core)
 
 ## Clone the repository
 Using your favorite [git](http://git-scm.com/) client, clone the repository.
@@ -19,7 +19,7 @@ Run at least the following before using Visual Studio for the first time:
 build /t:Compile
 ```
 
-If you get a warning about putting the new SDK in your Path, then make sure to do that before opening Visual Studio.
+If you get a ⚠️ warning about putting the new SDK in your Path, then make sure to do that before opening Visual Studio.
 
 ## Build from the command line
 To build and run tests:
@@ -44,7 +44,7 @@ build /t:Package
 
 ### Run tests
 
-Our tests are written using [xUnit.net 2.0](https://github.com/xunit/xunit), and can be run [TestDriven.Net](http://www.testdriven.net/). You may need to [tweak the TestDriven.NET installation](https://github.com/jcansdale/TestDriven.Net-Issues/issues/76#issuecomment-288583932) to get it working with the latest VS.
+Our tests are written using [xUnit.net 2.0](http://xunit.github.io/), and can be run with [TestDriven.Net](http://www.testdriven.net/). You may need to [tweak the TestDriven.NET installation](https://github.com/jcansdale/TestDriven.Net-Issues/issues/76#issuecomment-288583932) to get it working with the latest VS.
 
 Other test runners may also work--people have had luck with the ReSharper test runner and the CodeRush runner.
 
