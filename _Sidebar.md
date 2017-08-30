@@ -4,7 +4,9 @@
 
 [Getting and Building the Code](https://github.com/aspnet/EntityFramework/wiki/Getting-and-Building-the-Code)
 
-[Roadmap](https://github.com/aspnet/EntityFramework/wiki/Roadmap)
+[Roadmap](roadmap)
+
+[Release Planning Process](release-planning-process)
 
 [Design Meeting Notes](https://github.com/aspnet/EntityFramework/wiki/Entity-Framework-Design-Meeting-Notes)
 
