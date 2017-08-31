@@ -11,7 +11,7 @@ Here in the wiki, you will find the following important content:
 * [Getting and building the code](getting-and-building-the-code)
 * [Guiding Principles](guiding-principles)
 
-# Design document archive
+## Design notes archive
 
 [Design meeting notes](https://github.com/aspnet/EntityFrameworkCore/issues?utf8=%E2%9C%93&q=is%3Aissue%20label%3Aarea-design-notes) are archived as issues in our issue tracker.
 
