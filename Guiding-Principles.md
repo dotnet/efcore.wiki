@@ -64,18 +64,18 @@ The following conventions help us have a consistent API across our product. We a
 * We use the "Db" prefix where there is a need to qualify something to EF (usually when it is a very general concept such as "Model")
 * Types that implement a base type, interface, etc. from Core (i.e. the relational implementation of DataStore) use the same namespace as the type they implement and append a library specific prefix (i.e. RelationalDataStore).
 * Example prefixes:
- * Relational
- * SqlServer
- * Sqlite
- * InMemory
+  * Relational
+  * SqlServer
+  * Sqlite
+  * InMemory
  
 **Postfixes**
 * When applying the a postfix we do not shorten the name of the component it relates to (i.e. DbModel/DbModelBuilder is correct and DbModel/ModelBuilder would be wrong)
 * Common postfixes:
- * Factory = a component that creates a new instance of a particular type
- * Source = a component that locates the correct instance of a particular type
- * Cache = a component that creates or selects a component based on its presence in a cache
- * Builder = a component that provides an API for constructing an instance of another type. The type being constructed may or may not be immutable.
+  * Factory = a component that creates a new instance of a particular type
+  * Source = a component that locates the correct instance of a particular type
+  * Cache = a component that creates or selects a component based on its presence in a cache
+  * Builder = a component that provides an API for constructing an instance of another type. The type being constructed may or may not be immutable.
  
 **Visibility**
 * By default everything is public (see Namespaces for info on categorizing things that are "Internal")
