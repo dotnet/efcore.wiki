@@ -11,5 +11,3 @@
 [Release Planning Process](release-planning-process)
 
 [Guiding Principles](guiding-principles)
-
-[Design Notes Archive](home#design-notes-archive)
