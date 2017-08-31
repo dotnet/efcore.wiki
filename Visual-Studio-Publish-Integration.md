@@ -18,7 +18,7 @@ Detect any types that derive from `DbContext` in the project being deployed (or 
 
 In EF7 we've introduced an `EntityFramework` section in `config.json` that is formatted as follows. We will only allow overriding the connection string for contexts whose connection is present in this section of configuration. We will transform the config file to have the new connection string (or override it in some other manner). If we find a `DbContext` that does not have a corresponding connection string in config we can display a message informing developers how to enable connection string replacement during deployment.
 
-```
+``` json
 "entityFramework": {
     "<derived context type name>": {
         "connectionString": "<connection string>"
@@ -28,7 +28,7 @@ In EF7 we've introduced an `EntityFramework` section in `config.json` that is fo
 
 We also need to handle the following syntax in `config.json`. Given the developer is giving us the actual connection string to use, we can just replace the `connectionStringKey` with a `connectionString` value. 
 
-```
+``` json
 "entityFramework": {
     "<derived context type name>": {
         "connectionStringKey": "<key of another config value>"

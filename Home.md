@@ -19,9 +19,9 @@ Here in the wiki, you will find the following important content:
 
 [Design meeting notes](https://github.com/aspnet/EntityFrameworkCore/issues?utf8=%E2%9C%93&q=is%3Aissue%20label%3Aarea-design-notes) are archived as issues in our issue tracker.
 
-In addition, we have some design documents here. Note that some of the documents may still refer to EF Core as EF7, a name we use before release.
+In addition, we have a few old design documents here. Note that some of the documents may still refer to EF Core as "EF 7", a name we used before release.
 
-* [NuGet Package Naming](NuGet-Package-Naming)
 * [Security](Security)
 * [Visual Studio Publish Integration](Visual-Studio-Publish-Integration)
 * [SqlClient for EF Core](Design-SqlClient-for-EF7)
+* [NuGet Package Naming](NuGet-Package-Naming)
