@@ -23,6 +23,5 @@ In addition, we have some design documents here. Note that some of the documents
 
 * [NuGet Package Naming](NuGet-Package-Naming)
 * [Security](Security)
-* [Configuring a DbContext](Configuring-a-DbContext)
 * [Visual Studio Publish Integration](Visual-Studio-Publish-Integration)
 * [SqlClient for EF Core](Design-SqlClient-for-EF7)
