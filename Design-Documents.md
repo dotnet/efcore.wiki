@@ -1,6 +1,6 @@
 #Design Documents
 
-In addition to the [design meeting notes](https://github.com/aspnet/EntityFramework/wiki/Entity-Framework-Design-Meeting-Notes), here are some other design documents we have.
+In addition to the [design meeting notes](https://github.com/aspnet/EntityFrameworkCore/issues?utf8=%E2%9C%93&q=is%3Aissue%20label%3Aarea-design-notes), here are some other design documents we have:
 * [Guiding Principles](https://github.com/aspnet/EntityFramework/wiki/Guiding-Principles)
 * [NuGet Package Naming](https://github.com/aspnet/EntityFramework/wiki/NuGet-Package-Naming)
 * [Security](https://github.com/aspnet/EntityFramework/wiki/Security)
