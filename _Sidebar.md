@@ -1,14 +1,15 @@
 ## Quick Links
 
-[Official EF Docs](https://docs.efproject.net/)
+[Home](home)
 
-[Getting and Building the Code](https://github.com/aspnet/EntityFramework/wiki/Getting-and-Building-the-Code)
+[Official EF Docs](https://docs.microsoft.com/ef/core/)
+
+[Getting and Building the Code](getting-and-building-the-code)
 
 [Roadmap](roadmap)
 
 [Release Planning Process](release-planning-process)
 
-[Design Meeting Notes](https://github.com/aspnet/EntityFramework/wiki/Entity-Framework-Design-Meeting-Notes)
+[Guiding Principles](guiding-principles)
 
-[Design Documents](https://github.com/aspnet/EntityFramework/wiki/Design-Documents)
-
+[Design Notes Archive](home#design-notes-archive)
