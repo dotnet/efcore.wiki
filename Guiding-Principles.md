@@ -86,8 +86,8 @@ The following conventions help us have a consistent API across our product. We a
 * We group related components into a sub-namespace if there are enough types (~5 types) or we think there will be in the future.
 * Components that don't have a grouping go into the `Infrastructure` namespace
 * We use an `Internal` sub-namespace to identify components that would historically have been internal types.
- * We do not guarantee that these APIs will not break/change/etc. between releases (including minor/patch releases)
- * We do not document these types
+  * We do not guarantee that these APIs will not break/change/etc. between releases (including minor/patch releases)
+  * We do not document these types
  
 **Extension Methods**
 * Extension methods typically go in the namespace of the type they target so that they are easily discovered without importing namespaces
