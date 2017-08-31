@@ -26,4 +26,3 @@ In addition, we have some design documents here. Note that some of the documents
 * [Configuring a DbContext](Configuring-a-DbContext)
 * [Visual Studio Publish Integration](Visual-Studio-Publish-Integration)
 * [SqlClient for EF Core](Design-SqlClient-for-EF7)
-* [Writing an EF Core Provider](Writing-an-EF7-Provider)
