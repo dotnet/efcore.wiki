@@ -19,7 +19,7 @@ Run at least the following before using Visual Studio for the first time:
 build /t:Compile
 ```
 
-If you get a ⚠️ warning about putting the new SDK in your Path, then make sure to do that before opening Visual Studio.
+If you get a ⚠️ warning about KoreBuild using different dotnet than the one which exists in PATH variable, then you need to update your PATH variable such that dotnet installed by KoreBuild in `%USERPROFILE%` appears before any other dotnet installed. Only after that opening solution in Visual Studio will work correctly. See Updating PATH to use preview .NET Core SDK under Build from Visual Studio for more information on steps.
 
 ## Build from the command line
 To build and run tests:
@@ -34,6 +34,15 @@ build /t:Package
 ## Build from Visual Studio
 * Just open the .sln file. (After running the build initialization from the command line and updating your Path if needed.)
 * NuGet packages will already have been restored, so you can switch off auto package restore in Visual Studio.
+
+**Updating PATH to use preview .NET Core SDK**
+* Since KoreBuild installs preview version of .NET Core SDK in `%USERPROFILE%` folder, your path needs to use that dotnet for VS to work correctly. Especially the preview version of dotnet should appear before any other dotnet in your PATH variable. You can either set your environment variables globally and just open solution in VS normally or you can set PATH variable locally in command line and open solution from command line.
+Following are steps to update PATH locally & open solution in VS in PowerShell. Similar steps can be used in any other command terminal. (drop `/x64` if you are on 32 bit machine)
+```PowerShell
+.\build /t:Compile
+$env:PATH="$env:USERPROFILE/.dotnet/x64";+$env:PATH
+.\EFCore.sln
+```
 
 **Solving common build errors**
 
