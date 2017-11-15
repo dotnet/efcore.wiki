@@ -71,7 +71,7 @@ There are many features on our backlog and this is by no means an exhaustive lis
 * Creating a model
   * **More flexible property mapping ([#240](https://github.com/aspnet/EntityFramework/issues/240))**, such as constructor parameters, get/set methods, property bags, etc.
   * **Simple type conversions ([#242](https://github.com/aspnet/EntityFramework/issues/242))** such as string => xml.
-  * **Many-to-many relationships ([#1368](https://github.com/aspnet/EntityFramework/issues/1368))** without join entity. You can already [model a many-to-many relationship with a join entity](https://docs.microsoft.net/ef/core/modeling/relationships.html#many-to-many).
+  * **Many-to-many relationships ([#1368](https://github.com/aspnet/EntityFramework/issues/1368))** without join entity. You can already [model a many-to-many relationship with a join entity](https://docs.microsoft.com/en-us/ef/core/modeling/relationships#many-to-many).
   * **Alternate inheritance mapping patterns** for relational databases, such as table per type (TPT, [#2266](https://github.com/aspnet/EntityFrameworkCore/issues/2266)) and table per concrete type (TPC, [#3170](https://github.com/aspnet/EntityFrameworkCore/issues/3170)). Table per hierarchy (TPH) is already supported.
   * **Spatial data types ([#1100](https://github.com/aspnet/EntityFramework/issues/1100))** such as SQL Server's `geography` & `geometry`.
   * **Visualizing a model ([#1027](https://github.com/aspnet/EntityFramework/issues/1027))** to see a graphical representation of the code-based model.
