@@ -1,1 +1,1 @@
-The [EF Core Roadmap](https://docs.microsoft.com/ef/core/what-is-new/roadmap) is now part of the EF Core documentation.
+The [roadmap](https://docs.microsoft.com/ef/core/what-is-new/roadmap) page is now part of the EF Core documentation.
