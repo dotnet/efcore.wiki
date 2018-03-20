@@ -1,1 +1,1 @@
-The [Release Planning Process](https://docs.microsoft.com/ef/core/what-is-new/roadmap#release-planning-process) is now part of the EF Core documentation. 
+The [Release Planning Process](https://docs.microsoft.com/ef/core/what-is-new/roadmap#release-planning-process) page is now part of the EF Core documentation. 
