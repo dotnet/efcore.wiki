@@ -6,8 +6,4 @@
 
 [Getting and Building the Code](getting-and-building-the-code)
 
-[Roadmap](roadmap)
-
-[Release Planning Process](release-planning-process)
-
 [Guiding Principles](guiding-principles)
