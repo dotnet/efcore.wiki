@@ -7,9 +7,7 @@ EF Core is an object-relational mapper (O/RM) that enables .NET developers to wo
 # Contents 
 
 * The official documentation of EF Core is [located in the Microsoft Docs site](https://docs.microsoft.com/en-us/ef/core/). 
-
 * The [EF Core Roadmap](https://docs.microsoft.com/ef/core/what-is-new/roadmap) is located in the documentation.
-
 * People writing a provider should start [with the information in the documentation](https://docs.microsoft.com/en-us/ef/core/providers/writing-a-provider). 
 
 Here in the wiki, you will find the following important content:
