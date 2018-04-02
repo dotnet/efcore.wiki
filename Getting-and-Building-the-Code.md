@@ -40,7 +40,7 @@ build /t:Package
 Following are steps to update PATH locally & open solution in VS in PowerShell. Similar steps can be used in any other command terminal. (drop `/x64` if you are on 32 bit machine)
 ```PowerShell
 .\build /t:Compile
-$env:PATH="$env:USERPROFILE/.dotnet/x64";+$env:PATH
+$env:PATH="$env:USERPROFILE/.dotnet/x64;"+$env:PATH
 .\EFCore.sln
 ```
 
