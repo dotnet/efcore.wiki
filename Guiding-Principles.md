@@ -39,7 +39,7 @@ The following principles define what we are trying to achieve with EF Core. They
 * EF Core allows you to map the same database schemas as past releases of EF, but your domain objects may not be able to drift as much from the shape of your schema.
 * EF Core allows you to easily circumvent O/RM features when you need to get close to the metal (e.g. drop down to SQL when LINQ doesn't work).
  
-**EF Core is lightweight and composable.**
+**EF Core is lightweight and composable**
 * EF Core will be built with memory and CPU usage in mind
 * EF Core will be built to avoid unnecessary abstraction/layering between top level APIs and the database (i.e. "closer to the metal" that EF6)
 * EF Core is pay-per-play (i.e. if you don't use SQL Server/commands/etc. then you don't download, reference, deploy, or load the binaries)
