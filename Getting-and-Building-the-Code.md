@@ -1,8 +1,8 @@
 ## Prerequisites
 The following prerequisites are required to work with the EF Core code:
 
-* [**Visual Studio 2017 15.3**](https://www.visualstudio.com/downloads/)
-* [**.NET Core 2.0 SDK**](https://www.microsoft.com/net/download/core)
+* [**Visual Studio 2017 15.8**](https://www.visualstudio.com/downloads/)
+* [**.NET Core 2.2 Preview SDK**](Installed by build script)
 
 ## Clone the repository
 Using your favorite [git](http://git-scm.com/) client, clone the repository.
