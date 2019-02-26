@@ -1,3 +1,53 @@
+# Master branch
+Following instructions are for current **master** branch only. For building release/2.x branches go to [Earlier versions](https://github.com/aspnet/EntityFrameworkCore/wiki/Getting-and-Building-the-Code/_edit#earlier-versions).
+
+## Prerequisites
+The following prerequisites are required to work with the EF Core code:
+
+* [**Visual Studio 2019 16.0 Preview 3.0**](https://visualstudio.microsoft.com/vs/preview/)
+* **.NET Core 3.0.100 Preview SDK** (Installed by build script automatically)
+
+## Clone the repository
+Using your favorite [git](http://git-scm.com/) client, clone the repository.
+
+``` Batchfile
+git clone https://github.com/aspnet/EntityFrameworkCore.git
+```
+
+## Build
+To build the code just call build[.cmd/.sh]. This will install preview SDK as needed, restore packages, and build all projects. This does not run tests.
+``` Batchfile
+build
+```
+
+`build` script has different arguments to perform specific actions. The full list of arguments can be found via `build -h` command. Arguments for common actions are listed in table below. The repository root directory also contains cmd/sh files to invoke some of them directly.
+
+| build argument | action | script file |
+| --- | --- | --- |
+| -restore | Restore packages. | restore.cmd |
+| -build | Build all projects. | build.cmd |
+| -test | Build and run all tests. | test.cmd |
+| -pack | Build and produce NuGet packages. | None |
+
+## Using Visual Studio
+Since the build script uses preview SDK, in order to make sure Visual studio (or any other IDE) is using same SDK, certain environment variables need to be set. In order to configure local environment and open solution file in Visual Studio, run following command:
+
+```batchfile
+startvs.cmd EFCore.sln
+```
+
+You can inspect the script and configure similar for other IDEs.
+
+### Run tests
+
+Our tests are written using [xUnit.net](http://xunit.github.io/), and can be run with VS Test Explorer or [TestDriven.Net](http://www.testdriven.net/). You may need to [tweak the TestDriven.NET installation](https://github.com/jcansdale/TestDriven.Net-Issues/issues/76#issuecomment-288583932) to get it working with the latest VS.
+
+Other test runners may also work--people have had luck with the ReSharper test runner and the CodeRush runner.
+
+***
+
+
+# Earlier versions
 ## Prerequisites
 The following prerequisites are required to work with the EF Core code:
 
