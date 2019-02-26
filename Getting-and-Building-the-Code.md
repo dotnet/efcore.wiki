@@ -1,5 +1,5 @@
 # Master branch
-Following instructions are for current **master** branch only. For building release/2.x branches go to [Earlier versions](https://github.com/aspnet/EntityFrameworkCore/wiki/Getting-and-Building-the-Code/_edit#earlier-versions).
+Following instructions are for current **master** branch only. For building release/2.x branches go to [Earlier versions](https://github.com/aspnet/EntityFrameworkCore/wiki/Getting-and-Building-the-Code#earlier-versions).
 
 ## Prerequisites
 The following prerequisites are required to work with the EF Core code:
