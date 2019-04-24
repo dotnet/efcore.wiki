@@ -4,7 +4,7 @@ Following instructions are for current **master** branch only. For building rele
 ## Prerequisites
 The following prerequisites are required to work with the EF Core code:
 
-* [**Visual Studio 2019 16.0 Preview 3.0**](https://visualstudio.microsoft.com/vs/preview/)
+* [**Visual Studio 2019 16.0 or higher**](https://visualstudio.microsoft.com/downloads/)
 * **.NET Core 3.0.100 Preview SDK** (Installed by build script automatically)
 
 ## Clone the repository
