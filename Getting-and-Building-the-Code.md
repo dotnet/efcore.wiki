@@ -1,11 +1,15 @@
 # Master branch
 Following instructions are for current **master** branch only. For building release/2.x branches go to [Earlier versions](https://github.com/aspnet/EntityFrameworkCore/wiki/Getting-and-Building-the-Code#earlier-versions).
 
-## Prerequisites
-The following prerequisites are required to work with the EF Core code:
+-----
 
-* [**Visual Studio 2019 16.0 or higher**](https://visualstudio.microsoft.com/downloads/)
-* **.NET Core 3.0.100 Preview SDK** (Installed by build script automatically)
+### Important: See special instructions below for using Visual Studio
+
+-----
+
+## Prerequisites
+
+EF Core does not generally need any prerequisites installed to build the code. However, the SQL Server tests require that SQL Server LocalDb be installed. For this, and for a rich developer experience, install a recent [Visual Studio 2019](https://visualstudio.microsoft.com/downloads/) edition. This has been most recently tested with the 16.1.6 Community Edition, installing the "ASP.NET and web development" workload.
 
 ## Clone the repository
 Using your favorite [git](http://git-scm.com/) client, clone the repository.
@@ -20,7 +24,7 @@ To build the code just call build[.cmd/.sh]. This will install preview SDK as ne
 build
 ```
 
-`build` script has different arguments to perform specific actions. The full list of arguments can be found via `build -h` command. Arguments for common actions are listed in table below. The repository root directory also contains cmd/sh files to invoke some of them directly.
+The `build` script has different arguments to perform specific actions. The full list of arguments can be found via `build -h` command. Arguments for common actions are listed in table below. The repository root directory also contains cmd/sh files to invoke some of them directly.
 
 | build argument | action | script file |
 | --- | --- | --- |
@@ -30,19 +34,24 @@ build
 | -pack | Build and produce NuGet packages. | None |
 
 ## Using Visual Studio
-Since the build script uses preview SDK, in order to make sure Visual studio (or any other IDE) is using same SDK, certain environment variables need to be set. In order to configure local environment and open solution file in Visual Studio, run following command:
+
+**Important** The command line `build` (see above) must be run before using the solution with Visual Studio.
+
+The build script installs a preview .NET Core SDK. In order to make sure Visual studio (or any other IDE) is using same SDK, certain environment variables need to be set. To configure your local environment and open solution file in Visual Studio, run following command:
 
 ```batchfile
 startvs.cmd EFCore.sln
 ```
 
-You can inspect the script and configure similar for other IDEs.
+You can inspect the script and use similar configuration for other IDEs.
 
 ### Run tests
 
-Our tests are written using [xUnit.net](http://xunit.github.io/), and can be run with VS Test Explorer or [TestDriven.Net](http://www.testdriven.net/). You may need to [tweak the TestDriven.NET installation](https://github.com/jcansdale/TestDriven.Net-Issues/issues/76#issuecomment-288583932) to get it working with the latest VS.
-
-Other test runners may also work--people have had luck with the ReSharper test runner and the CodeRush runner.
+Our tests are written using [xUnit.net](http://xunit.github.io/), and can be run with most test runners we have tried.
+Tests can be run on the command line (after build) by running `test`:
+``` Batchfile
+test
+```
 
 ***
 
