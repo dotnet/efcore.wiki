@@ -45,6 +45,8 @@ startvs.cmd EFCore.sln
 
 You can inspect the script and use similar configuration for other IDEs.
 
+Note that `startvs` actually opens whatever the default application is for `.sln` files. If you have multiple IDEs or multiple versions of Visual Studio installed, then make sure that the appropriate default is set, or edit the script to be explicit.
+
 ### Run tests
 
 Our tests are written using [xUnit.net](http://xunit.github.io/), and can be run with most test runners we have tried.
