@@ -1,3 +1,7 @@
+Note: this wiki is no longer used. This information remains only for historical reference. It is not correct or up-to-date.
+
+----
+
 The purpose of this page is to list out the things that help us make decisions when designing/implementing/reviewing EF Core. This will help us make individual decisions that result in a cohesive stack.
 
 **NOTE**
