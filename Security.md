@@ -1,3 +1,7 @@
+Note: this wiki is no longer used. This information remains only for historical reference. It is not correct or up-to-date.
+
+----
+
 This document records the security guarantees that we make in EF7 (and later releases) and the security related guidance that developers should follow when using Entity Framework.
 
 The document serves two purposes:
